@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class TargetRadiusScript : MonoBehaviour
 {
-    public static bool move = false;
+    public bool move = false;
 
     //Allows the enemy to start moving
     private void OnTriggerEnter2D(Collider2D collision)

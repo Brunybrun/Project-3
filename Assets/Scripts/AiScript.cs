@@ -10,7 +10,7 @@ public class AiScript : MonoBehaviour
     public Rigidbody2D ERB; //Enemy Rigidbody
     public Rigidbody2D TRRB; //Target radius Rigidbody
     public GameObject Enemy;
-    public GameObject TargetRadius;
+    public TargetRadiusScript TargetRadius;
     private float Speed = 3.5f;
     public GameObject spawnpoint;
     public SpriteRenderer SPSR;
@@ -64,7 +64,7 @@ public class AiScript : MonoBehaviour
     {
         EnemyState es = EnemyState.Looking;
         //Does a check to see if the player is within the radius of the enemy
-        if (TargetRadiusScript.move)
+        if (TargetRadius.move)
         {
             //While the player isn't hit, chase the player. If the player is hit, stop chasing and move back to enemy spawnpoint
             if (PlayerScript.hit == false)
@@ -82,7 +82,7 @@ public class AiScript : MonoBehaviour
                 Enemy.transform.position = spawnpoint.transform.position;
             }
         }
-        else if (TargetRadiusScript.move == false)
+        else if (TargetRadius.move == false)
         {
             ERB.linearVelocity = Vector2.zero;
             if (PlayerScript.hit == false)

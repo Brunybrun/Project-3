@@ -15,7 +15,7 @@ public class GameManager : MonoBehaviour
 
     public void Start()
     {
-        if (SceneManager.GetActiveScene() == SceneManager.GetSceneByName("Tutorial2") || SceneManager.GetActiveScene() == SceneManager.GetSceneByName("Tutorial3"))
+        if (SceneManager.GetActiveScene() == SceneManager.GetSceneByName("Tutorial2") || SceneManager.GetActiveScene() == SceneManager.GetSceneByName("Tutorial3") || SceneManager.GetActiveScene() == SceneManager.GetSceneByName("Testing"))
         {
             tutorial = true;
         }
