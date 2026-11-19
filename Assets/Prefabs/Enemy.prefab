@@ -275,6 +275,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d0be24dfa791674eb8e83692cd10990, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetRadiusScript
+  move: 0
 --- !u!1 &8254541241867580173
 GameObject:
   m_ObjectHideFlags: 0
@@ -444,10 +445,11 @@ MonoBehaviour:
   ERB: {fileID: 8397014293172642377}
   TRRB: {fileID: 2957540126430837231}
   Enemy: {fileID: 8986382120372044333}
-  TargetRadius: {fileID: 4066931341396899180}
-  Scale: 9
+  TargetRadius: {fileID: 8392823489268468968}
   spawnpoint: {fileID: 1791541138426890460}
   SPSR: {fileID: 8948316367121744098}
+  TRSR: {fileID: 2413279956706117123}
+  Scale: 9
 --- !u!50 &8397014293172642377
 Rigidbody2D:
   serializedVersion: 5

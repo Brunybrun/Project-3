@@ -16,7 +16,6 @@ public class AiScript : MonoBehaviour
     public SpriteRenderer SPSR;
     public SpriteRenderer TRSR;
     [SerializeField] float Scale;
-    //private Vector3 EnemySpawnPosition;
 
     void Start()
     {
