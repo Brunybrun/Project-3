@@ -2,15 +2,19 @@ using UnityEngine;
 
 public class AliveGuy : Player
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
-        RB = GetComponent<Rigidbody2D>();
+        GetRB();
+        GetSR();
     }
 
-    // Update is called once per frame
+    void Start()
+    {
+
+    }
+
     void Update()
     {
-        
+        PlayerMovement();
     }
 }
