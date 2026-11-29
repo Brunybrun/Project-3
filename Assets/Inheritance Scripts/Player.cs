@@ -6,13 +6,15 @@ public class Player : BaseScript
     private Rigidbody2D RB;
     private SpriteRenderer SR;
     private float Speed = 4f;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public PlayerState State = PlayerState.Alive;
+    public Animator playerAnim;
+    public bool hit;
+
     void Start()
     {
         
     }
 
-    // Update is called once per frame
     void Update()
     {
 
@@ -20,7 +22,7 @@ public class Player : BaseScript
 
     public void PlayerMovement()
     {
-        //PlayerState s = PlayerState.Alive;
+        PlayerState s = PlayerState.Alive;
         Vector2 vel = Vector2.zero;
         if (Keyboard.current.wKey.isPressed)
         {
@@ -40,25 +42,44 @@ public class Player : BaseScript
             vel.x -= Speed;
             SR.flipX = true;
         }
-        /*
         if (hit == true)
         {
             s = PlayerState.Dead;
         }
-        */
-        //SetState(s);
+        SetState(s);
         RB.linearVelocity = vel;
+    }
+
+    public enum PlayerState
+    {
+        None = 0,
+        Alive = 1,
+        Dead = 2
+    }
+
+    public void SetState(PlayerState s)
+    {
+        if (State == s) return;
+        State = s;
+        if (State == PlayerState.Alive)
+        {
+            playerAnim.Play("Alive");
+        }
+        else if (State == PlayerState.Dead)
+        {
+            playerAnim.Play("Dead");
+        }
     }
 
     public Rigidbody2D GetRB()
     {
-        if(RB == null) RB = GetComponent<Rigidbody2D>();
+        if (RB == null) RB = GetComponent<Rigidbody2D>();
         return RB;
     }
 
     public SpriteRenderer GetSR()
     {
-        if(SR == null) SR = GetComponent<SpriteRenderer>();
+        if (SR == null) SR = GetComponent<SpriteRenderer>();
         return SR;
     }
 }
