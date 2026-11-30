@@ -11,10 +11,7 @@ public class AliveGuy : Player
         GetAnim();
     }
 
-    void Start()
-    {
-
-    }
+    
 
     void Update()
     {
