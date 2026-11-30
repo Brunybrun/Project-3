@@ -21,7 +21,7 @@ public class Player : BaseScript
 
     }
 
-    public void PlayerMovement()
+    public virtual void PlayerMovement()
     {
         PlayerState s = PlayerState.Idle;
         Vector2 vel = Vector2.zero;
