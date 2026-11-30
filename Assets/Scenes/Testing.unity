@@ -328,6 +328,16 @@ MonoBehaviour:
   number: 1
   State: 1
   hit: 0
+  WalkInput:
+    m_Name: 
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: b3b3a65f-9bb7-477f-8826-821fbcbdf811
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
 --- !u!58 &257282217
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -11790,6 +11800,16 @@ MonoBehaviour:
   number: 1
   State: 1
   hit: 0
+  WalkInput:
+    m_Name: Walk Input
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: c72057fc-fc32-4ed7-841e-1b852f95e21d
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
 --- !u!60 &1618989593 stripped
 PolygonCollider2D:
   m_CorrespondingSourceObject: {fileID: 1418673216273674365, guid: 4a03775ae54808447877a4f5bc2f6402, type: 3}
