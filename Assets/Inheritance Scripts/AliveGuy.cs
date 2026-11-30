@@ -8,6 +8,7 @@ public class AliveGuy : Player
     {
         GetRB();
         GetSR();
+        GetAnim();
     }
 
     void Start()
@@ -17,15 +18,21 @@ public class AliveGuy : Player
 
     void Update()
     {
-        PlayerMovement();
+        if (State == PlayerState.Idle || State == PlayerState.Moving)
+        {
+            PlayerMovement();
+        }
+        else if (State == PlayerState.Dead)
+        {
+            DeadPlayerMovement();
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.tag == "Hazard")
         {
-            hit = true;
-            Debug.Log("Hit Player");
+            SetState(PlayerState.Dead);
             /*
             if (spawnG)
             {
