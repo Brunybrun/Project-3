@@ -11,9 +11,13 @@ public class Player : BaseScript
     private Animator playerAnim;
     public bool hit;
 
+    //Inputs
+    public InputAction WalkInput;
+
     void Start()
     {
-        
+        InputSystem.actions.FindActionMap("Top Down").Enable();
+        WalkInput = InputSystem.actions.FindAction("Walk");
     }
 
     void Update()
@@ -25,7 +29,8 @@ public class Player : BaseScript
     {
         PlayerState s = PlayerState.Idle;
         Vector2 vel = Vector2.zero;
-        if (Keyboard.current.wKey.isPressed)
+        /*
+        if (WalkUpInput.IsPressed())
         {
             vel.y += Speed;
             s = PlayerState.Moving;
@@ -47,8 +52,9 @@ public class Player : BaseScript
             SR.flipX = true;
             s = PlayerState.Moving;
         }
+        */
         SetState(s);
-        RB.linearVelocity = vel;
+        RB.linearVelocity = WalkInput.ReadValue<Vector2>() * Speed;
     }
 
     public void DeadPlayerMovement()
