@@ -14,6 +14,12 @@ public class Player : BaseScript
     //Inputs
     public InputAction WalkInput;
 
+    //Note to self, if the parent script (Such as this one) has a start function,
+    //and the child also has a start function, the child script will overwrite the
+    //parent's start function, so I need to make an OnStart() function so that the
+    //child script can let the parent run its start function as well as have its
+    //own start function to run script specific code
+
     void Start()
     {
         InputSystem.actions.FindActionMap("Top Down").Enable();
@@ -53,8 +59,13 @@ public class Player : BaseScript
             s = PlayerState.Moving;
         }
         */
+        if (WalkInput.ReadValue<Vector2>() != Vector2.zero)
+        {
+            s = PlayerState.Moving;
+        }
         SetState(s);
         RB.linearVelocity = WalkInput.ReadValue<Vector2>() * Speed;
+        Debug.Log(WalkInput.ReadValue<Vector2>());
     }
 
     public void DeadPlayerMovement()
