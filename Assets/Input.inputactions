@@ -7,71 +7,134 @@
             "id": "a04c5b9c-9f99-4101-96f5-0c4fca60c797",
             "actions": [
                 {
-                    "name": "Walk",
-                    "type": "Value",
-                    "id": "00db5b6c-1c02-4a18-aa32-6c7f1ed02085",
-                    "expectedControlType": "Vector2",
+                    "name": "Walk Up",
+                    "type": "Button",
+                    "id": "ee7c046f-b79a-4d3d-8845-52785e99f1b9",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": true,
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Walk Left",
+                    "type": "Button",
+                    "id": "1eb57957-610d-4cba-a205-13bed2054bda",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Walk Down",
+                    "type": "Button",
+                    "id": "63a9d291-a783-45ed-9c8e-6b01922d2497",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Walk Right",
+                    "type": "Button",
+                    "id": "c95afd96-af3e-42f0-8282-04f198d77886",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
                     "priority": 0
                 }
             ],
             "bindings": [
                 {
-                    "name": "2D Vector",
-                    "id": "1e9a83a3-cfe5-4966-82f3-609532ec9ac9",
-                    "path": "2DVector",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Walk",
-                    "isComposite": true,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "up",
-                    "id": "2b2fc399-1685-48ef-943c-a388492e74d0",
+                    "name": "",
+                    "id": "d01e4541-42bd-4979-8ef3-731520eceba8",
                     "path": "<Keyboard>/w",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Walk",
+                    "action": "Walk Up",
                     "isComposite": false,
-                    "isPartOfComposite": true
+                    "isPartOfComposite": false
                 },
                 {
-                    "name": "down",
-                    "id": "1e9b013b-857c-4244-826d-01282c808f2a",
-                    "path": "<Keyboard>/s",
+                    "name": "",
+                    "id": "53c1c711-2ba1-4381-8303-64ba6dd41333",
+                    "path": "<Keyboard>/upArrow",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Walk",
+                    "action": "Walk Up",
                     "isComposite": false,
-                    "isPartOfComposite": true
+                    "isPartOfComposite": false
                 },
                 {
-                    "name": "left",
-                    "id": "4381dd98-a20e-4204-83ef-b5f972a12f94",
+                    "name": "",
+                    "id": "446d48eb-143d-42b0-8f37-a3370cdc2e79",
                     "path": "<Keyboard>/a",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Walk",
+                    "action": "Walk Left",
                     "isComposite": false,
-                    "isPartOfComposite": true
+                    "isPartOfComposite": false
                 },
                 {
-                    "name": "right",
-                    "id": "ca9ec28f-7fff-4e00-a3c7-1c394a4ba594",
+                    "name": "",
+                    "id": "0a11a440-0bde-489a-afd4-88496f11646d",
+                    "path": "<Keyboard>/leftArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Walk Left",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9aac84c5-0767-4e41-9564-ad6e127365f1",
+                    "path": "<Keyboard>/s",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Walk Down",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "24454a6e-5c3e-44cb-8e74-5cd91ca9acd1",
+                    "path": "<Keyboard>/downArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Walk Down",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "36eced69-2a76-4493-8dbf-c8c2ba8c9012",
                     "path": "<Keyboard>/d",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Walk",
+                    "action": "Walk Right",
                     "isComposite": false,
-                    "isPartOfComposite": true
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1e79e800-fcea-4ad1-ba15-f57058631946",
+                    "path": "<Keyboard>/rightArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Walk Right",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         }

@@ -4,15 +4,19 @@ using UnityEngine.InputSystem;
 
 public class Player : BaseScript
 {
+    //Variables used for the player base script
     private Rigidbody2D RB;
     private SpriteRenderer SR;
     private float Speed = 4f;
-    public PlayerState State = PlayerState.Idle;
+    private PlayerState State = PlayerState.Idle;
     private Animator playerAnim;
     public bool hit;
 
     //Inputs
-    public InputAction WalkInput;
+    private InputAction WalkUpInput;
+    private InputAction WalkLeftInput;
+    private InputAction WalkDownInput;
+    private InputAction WalkRightInput;
 
     //Note to self, if the parent script (Such as this one) has a start function,
     //and the child also has a start function, the child script will overwrite the
@@ -22,8 +26,10 @@ public class Player : BaseScript
 
     void Start()
     {
-        InputSystem.actions.FindActionMap("Top Down").Enable();
-        WalkInput = InputSystem.actions.FindAction("Walk");
+        WalkUpInput = InputSystem.actions.FindAction("Walk Up");
+        WalkLeftInput = InputSystem.actions.FindAction("Walk Left");
+        WalkDownInput = InputSystem.actions.FindAction("Walk Down");
+        WalkRightInput = InputSystem.actions.FindAction("Walk Right");
     }
 
     void Update()
@@ -31,43 +37,38 @@ public class Player : BaseScript
 
     }
 
+    //Player Movement
     public virtual void PlayerMovement()
     {
         PlayerState s = PlayerState.Idle;
         Vector2 vel = Vector2.zero;
-        /*
         if (WalkUpInput.IsPressed())
         {
             vel.y += Speed;
             s = PlayerState.Moving;
         }
-        if (Keyboard.current.sKey.isPressed)
+        if (WalkDownInput.IsPressed())
         {
             vel.y -= Speed;
             s = PlayerState.Moving;
         }
-        if (Keyboard.current.dKey.isPressed)
+        if (WalkRightInput.IsPressed())
         {
             vel.x += Speed;
             SR.flipX = false;
             s = PlayerState.Moving;
         }
-        if (Keyboard.current.aKey.isPressed)
+        if (WalkLeftInput.IsPressed())
         {
             vel.x -= Speed;
             SR.flipX = true;
             s = PlayerState.Moving;
         }
-        */
-        if (WalkInput.ReadValue<Vector2>() != Vector2.zero)
-        {
-            s = PlayerState.Moving;
-        }
         SetState(s);
-        RB.linearVelocity = WalkInput.ReadValue<Vector2>() * Speed;
-        Debug.Log(WalkInput.ReadValue<Vector2>());
+        RB.linearVelocity = vel;
     }
 
+    //This is for when the player gets hit, meaning that they can't move anymore while dead
     public void DeadPlayerMovement()
     {
         PlayerState s = PlayerState.Dead;
@@ -82,6 +83,7 @@ public class Player : BaseScript
         SetState(s);
     }
 
+    //The different player states
     public enum PlayerState
     {
         None = 0,
@@ -90,6 +92,7 @@ public class Player : BaseScript
         Dead = 3
     }
 
+    //Sets the player state
     public void SetState(PlayerState s)
     {
         if (State == s) return;
@@ -108,6 +111,7 @@ public class Player : BaseScript
         }
     }
 
+    //Get functions
     public Rigidbody2D GetRB()
     {
         if (RB == null) RB = GetComponent<Rigidbody2D>();
@@ -124,5 +128,10 @@ public class Player : BaseScript
     {
         if (playerAnim == null) playerAnim = GetComponent<Animator>();
         return playerAnim;
+    }
+
+    public PlayerState GetState()
+    {
+        return State;
     }
 }

@@ -15,11 +15,11 @@ public class AliveGuy : Player
 
     void Update()
     {
-        if (State == PlayerState.Idle || State == PlayerState.Moving)
+        if (GetState() == PlayerState.Idle || GetState() == PlayerState.Moving)
         {
             PlayerMovement();
         }
-        else if (State == PlayerState.Dead)
+        else if (GetState() == PlayerState.Dead)
         {
             DeadPlayerMovement();
         }
@@ -30,13 +30,6 @@ public class AliveGuy : Player
         if (collision.gameObject.tag == "Hazard")
         {
             SetState(PlayerState.Dead);
-            /*
-            if (spawnG)
-            {
-                spawnG = false;
-                ghost.transform.position = GhostSpawn.spawnPosition;
-            }
-            */
         }
         if (collision.gameObject.tag == "Flag")
         {
