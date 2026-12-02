@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using static GhostGuy;
 
 public class Player : BaseScript
@@ -15,6 +16,7 @@ public class Player : BaseScript
     private Animator playerAnim;
     private float Speed = 4f;
     public static bool startAtSpawn;
+    private static bool tutorial;
 
     private GameObject aliveGuy;
     private GameObject ghostguy;
@@ -171,6 +173,20 @@ public class Player : BaseScript
         }
     }
 
+    //Tutorial check
+    public bool TutorialCheck()
+    {
+        if (SceneManager.GetActiveScene() == SceneManager.GetSceneByName("Tutorial2") || 
+        SceneManager.GetActiveScene() == SceneManager.GetSceneByName("Tutorial3") || 
+        SceneManager.GetActiveScene() == SceneManager.GetSceneByName("Testing"))
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
     //Get functions
     public Rigidbody2D GetRB()
     {

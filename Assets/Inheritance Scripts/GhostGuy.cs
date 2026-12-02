@@ -2,6 +2,7 @@ using UnityEngine;
 using static UnityEditor.PlayerSettings;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 public class GhostGuy : Player
 {
@@ -77,6 +78,22 @@ public class GhostGuy : Player
             SwitchGhostSpawn();
             MoveGhost();
             MoveGuy();
+        }
+    }
+
+    //If the ghost gets hit during any level, the game resets back to level 1
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.tag == "Hazard")
+        {
+            if (TutorialCheck())
+            {
+                MoveGhost();
+            }
+            else if (TutorialCheck() == false)
+            {
+                SceneManager.LoadScene("Level 1");
+            }
         }
     }
 }
