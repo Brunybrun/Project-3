@@ -14,6 +14,7 @@ public class Player : BaseScript
     private SpriteRenderer SR;
     private Animator playerAnim;
     private float Speed = 4f;
+    public static bool startAtSpawn;
 
     private GameObject aliveGuy;
     private GameObject ghostguy;
@@ -30,6 +31,10 @@ public class Player : BaseScript
     public static Vector3 ghostSpawnPointPosition2;
     private SpriteRenderer ghostSpawnSR2;
     public static Vector3 currentGhostSpawn;
+
+    private GameObject checkpoint;
+    public static Vector3 checkpointPosition;
+    private SpriteRenderer checkpointSR;
 
     //Inputs
     private InputAction WalkUpInput;
@@ -55,6 +60,7 @@ public class Player : BaseScript
         aliveGuy = GameObject.Find("NewAliveGuy");
         ghostguy = GameObject.Find("NewGhostGuy");
 
+        startAtSpawn = true;
         guySpawn = GameObject.Find("NewAliveGuySpawn");
         guySpawnSR = guySpawn.GetComponent<SpriteRenderer>();
         guySpawnSR.enabled = false;
@@ -65,6 +71,9 @@ public class Player : BaseScript
         ghostSpawn2 = GameObject.Find("NewGhostSpawnPoints/NewGhostGuySpawn2");
         ghostSpawnPointPosition2 = ghostSpawn2.transform.position;
         currentGhostSpawn = ghostSpawnPointPosition2;
+
+        checkpoint = GameObject.Find("NewCheckpoint");
+        checkpointPosition = checkpoint.transform.position;
     }
 
     void Update()
@@ -151,7 +160,19 @@ public class Player : BaseScript
 
     public void MoveGuy()
     {
-        aliveGuy.transform.position = guySpawnPointPosition;
+        if (startAtSpawn)
+        {
+            aliveGuy.transform.position = guySpawnPointPosition;
+        }
+        else if (startAtSpawn == false)
+        {
+            aliveGuy.transform.position = checkpointPosition;
+        }
+    }
+
+    public void UpdateGuySpawn()
+    {
+
     }
 
     //Get functions

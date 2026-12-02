@@ -87,7 +87,7 @@ public class AliveGuy : Player
         }
         if (collision.gameObject.tag == "Checkpoint")
         {
-            GameManager.startAtSpawn = false;
+            startAtSpawn = false;
         }
     }
 }
