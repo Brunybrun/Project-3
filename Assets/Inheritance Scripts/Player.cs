@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,7 +10,6 @@ public class Player : BaseScript
     private Rigidbody2D RB;
     private SpriteRenderer SR;
     private float Speed = 4f;
-    private PlayerState State = PlayerState.Idle;
     private Animator playerAnim;
     public bool hit;
 
@@ -24,7 +25,7 @@ public class Player : BaseScript
     //child script can let the parent run its start function as well as have its
     //own start function to run script specific code
 
-    void Start()
+    void Awake()
     {
         WalkUpInput = InputSystem.actions.FindAction("Walk Up");
         WalkLeftInput = InputSystem.actions.FindAction("Walk Left");
@@ -37,78 +38,10 @@ public class Player : BaseScript
 
     }
 
-    //Player Movement
-    public virtual void PlayerMovement()
-    {
-        PlayerState s = PlayerState.Idle;
-        Vector2 vel = Vector2.zero;
-        if (WalkUpInput.IsPressed())
-        {
-            vel.y += Speed;
-            s = PlayerState.Moving;
-        }
-        if (WalkDownInput.IsPressed())
-        {
-            vel.y -= Speed;
-            s = PlayerState.Moving;
-        }
-        if (WalkRightInput.IsPressed())
-        {
-            vel.x += Speed;
-            SR.flipX = false;
-            s = PlayerState.Moving;
-        }
-        if (WalkLeftInput.IsPressed())
-        {
-            vel.x -= Speed;
-            SR.flipX = true;
-            s = PlayerState.Moving;
-        }
-        SetState(s);
-        RB.linearVelocity = vel;
-    }
-
     //This is for when the player gets hit, meaning that they can't move anymore while dead
-    public void DeadPlayerMovement()
+    public virtual void NoPlayerMovement()
     {
-        PlayerState s = PlayerState.Dead;
-        /*
-        if (hit == false)
-        {
-            s = PlayerState.Idle;
-            //spawnG = true;
-        }
-        */
         RB.linearVelocity = Vector2.zero;
-        SetState(s);
-    }
-
-    //The different player states
-    public enum PlayerState
-    {
-        None = 0,
-        Idle = 1,
-        Moving = 2,
-        Dead = 3
-    }
-
-    //Sets the player state
-    public void SetState(PlayerState s)
-    {
-        if (State == s) return;
-        State = s;
-        if (State == PlayerState.Idle)
-        {
-            playerAnim.Play("Idle");
-        }
-        if (State == PlayerState.Moving)
-        {
-            playerAnim.Play("Moving");
-        }
-        else if (State == PlayerState.Dead)
-        {
-            playerAnim.Play("Dead");
-        }
     }
 
     //Get functions
@@ -130,8 +63,16 @@ public class Player : BaseScript
         return playerAnim;
     }
 
-    public PlayerState GetState()
+    public float GetSpeed()
     {
-        return State;
+        return Speed;
+    }
+
+    public void GetInputs(List<InputAction> inputs)
+    {
+        inputs.Add(WalkUpInput);
+        inputs.Add(WalkLeftInput);
+        inputs.Add(WalkDownInput);
+        inputs.Add(WalkRightInput);
     }
 }
