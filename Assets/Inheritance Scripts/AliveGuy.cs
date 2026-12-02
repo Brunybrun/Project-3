@@ -7,7 +7,6 @@ using UnityEngine.SceneManagement;
 
 public class AliveGuy : Player
 {
-    private PlayerState State = PlayerState.Idle;
     private Rigidbody2D PRB;
     private SpriteRenderer PSR;
     private Animator guyAnim;
@@ -25,11 +24,11 @@ public class AliveGuy : Player
 
     void Update()
     {
-        if (State == PlayerState.Idle || State == PlayerState.Moving)
+        if (ghostState == GhostState.Stunned)
         {
             PlayerMovement();
         }
-        else if (State == PlayerState.Dead)
+        else if (guyState == GuyState.Dead)
         {
             NoPlayerMovement();
         }
@@ -38,64 +37,58 @@ public class AliveGuy : Player
     //Player Movement
     public void PlayerMovement()
     {
-        PlayerState s = PlayerState.Idle;
+        GuyState s = GuyState.Idle;
         Vector2 vel = Vector2.zero;
         if (Inputs[0].IsPressed())
         {
             vel.y += pSpeed;
-            s = PlayerState.Moving;
+            s = GuyState.Moving;
         }
         if (Inputs[2].IsPressed())
         {
             vel.y -= pSpeed;
-            s = PlayerState.Moving;
+            s = GuyState.Moving;
         }
         if (Inputs[3].IsPressed())
         {
             vel.x += pSpeed;
             PSR.flipX = false;
-            s = PlayerState.Moving;
+            s = GuyState.Moving;
         }
         if (Inputs[1].IsPressed())
         {
             vel.x -= pSpeed;
             PSR.flipX = true;
-            s = PlayerState.Moving;
+            s = GuyState.Moving;
         }
-        SetState(s);
+        SettingState(s);
         PRB.linearVelocity = vel;
     }
 
     public override void NoPlayerMovement()
     {
         base.NoPlayerMovement();
-        PlayerState s = PlayerState.Dead;
-        SetState(s);
+        GuyState s = GuyState.Dead;
+        SettingState(s, GhostState.None);
     }
 
     //The different player states
-    public enum PlayerState
-    {
-        None = 0,
-        Idle = 1,
-        Moving = 2,
-        Dead = 3
-    }
+    
 
     //Sets the player state
-    public void SetState(PlayerState s)
+    public void SetState(GuyState s)
     {
-        if (State == s) return;
-        State = s;
-        if (State == PlayerState.Idle)
+        if (guyState == s) return;
+        guyState = s;
+        if (guyState == GuyState.Idle)
         {
             guyAnim.Play("Idle");
         }
-        if (State == PlayerState.Moving)
+        if (guyState == GuyState.Moving)
         {
             guyAnim.Play("Moving");
         }
-        else if (State == PlayerState.Dead)
+        else if (guyState == GuyState.Dead)
         {
             guyAnim.Play("Dead");
         }
@@ -105,7 +98,7 @@ public class AliveGuy : Player
     {
         if (collision.gameObject.tag == "Hazard")
         {
-            SetState(PlayerState.Dead);
+            SettingState(GuyState.Dead);
         }
         if (collision.gameObject.tag == "Flag")
         {

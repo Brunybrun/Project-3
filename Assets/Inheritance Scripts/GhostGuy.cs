@@ -5,7 +5,6 @@ using System.Collections.Generic;
 
 public class GhostGuy : Player
 {
-    private PlayerState State = PlayerState.Normal;
     private Rigidbody2D GRB;
     private SpriteRenderer GSR;
     private Animator ghostAnim;
@@ -24,11 +23,11 @@ public class GhostGuy : Player
     // Update is called once per frame
     void Update()
     {
-        if (State == PlayerState.Normal)
+        if (guyState == GuyState.Dead)
         {
             PlayerMovement();
         }
-        else if (State == PlayerState.Stunned)
+        else if (ghostState == GhostState.Stunned)
         {
             NoPlayerMovement();
         }
@@ -37,7 +36,7 @@ public class GhostGuy : Player
     //Player Movement
     public void PlayerMovement()
     {
-        PlayerState s = PlayerState.Normal;
+        GhostState s = GhostState.Normal;
         Vector2 vel = Vector2.zero;
         if (Inputs[0].IsPressed())
         {
@@ -64,34 +63,31 @@ public class GhostGuy : Player
     public override void NoPlayerMovement()
     {
         base.NoPlayerMovement();
-        PlayerState s = PlayerState.Stunned;
-        if (Inputs[3].IsPressed())
-        {
-            s = PlayerState.Normal;
-        }
+        GhostState s = GhostState.Stunned;
         SetState(s);
     }
 
-    //The different player states
-    public enum PlayerState
-    {
-        None = 0,
-        Normal = 1,
-        Stunned = 2
-    }
-
     //Sets the player state
-    public void SetState(PlayerState s)
+    public void SetState(GhostState s)
     {
-        if (State == s) return;
-        State = s;
-        if (State == PlayerState.Normal)
+        if (ghostState == s) return;
+        ghostState = s;
+        if (ghostState == GhostState.Normal)
         {
             ghostAnim.Play("Normal");
         }
-        if (State == PlayerState.Stunned)
+        if (ghostState == GhostState.Stunned)
         {
             ghostAnim.Play("Stunned");
+        }
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == "Player")
+        {
+            SettingState(GuyState.None, GhostState.Stunned);
+            SettingState(GuyState.Moving);
         }
     }
 }

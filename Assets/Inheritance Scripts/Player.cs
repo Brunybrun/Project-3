@@ -3,10 +3,13 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static GhostGuy;
 
 public class Player : BaseScript
 {
     //Variables used for the player base script
+    public static GuyState guyState = GuyState.Idle;
+    public static GhostState ghostState = GhostState.Normal;
     private Rigidbody2D RB;
     private SpriteRenderer SR;
     private float Speed = 4f;
@@ -27,6 +30,8 @@ public class Player : BaseScript
 
     void Awake()
     {
+        guyState = GuyState.Idle;
+        ghostState = GhostState.Stunned;
         WalkUpInput = InputSystem.actions.FindAction("Walk Up");
         WalkLeftInput = InputSystem.actions.FindAction("Walk Left");
         WalkDownInput = InputSystem.actions.FindAction("Walk Down");
@@ -38,10 +43,60 @@ public class Player : BaseScript
 
     }
 
+    public enum GuyState
+    {
+        None = 0,
+        Idle = 1,
+        Moving = 2,
+        Dead = 3
+    }
+
+    //The different player states
+    public enum GhostState
+    {
+        None = 0,
+        Normal = 1,
+        Stunned = 2
+    }
+
     //This is for when the player gets hit, meaning that they can't move anymore while dead
     public virtual void NoPlayerMovement()
     {
         RB.linearVelocity = Vector2.zero;
+    }
+
+    public void SettingState(GuyState As = GuyState.None, GhostState Gs = GhostState.None)
+    {
+        if (guyState == As) return;
+        if (ghostState == Gs) return;
+        if (Gs == GhostState.None)
+        {
+            guyState = As;
+            if (guyState == GuyState.Idle)
+            {
+                playerAnim.Play("Idle");
+            }
+            if (guyState == GuyState.Moving)
+            {
+                playerAnim.Play("Moving");
+            }
+            if (guyState == GuyState.Dead)
+            {
+                playerAnim.Play("Dead");
+            }
+        }
+        if (As == GuyState.None)
+        {
+            ghostState = Gs;
+            if (ghostState == GhostState.Normal)
+            {
+                playerAnim.Play("Normal");
+            }
+            if (ghostState == GhostState.Stunned)
+            {
+                playerAnim.Play("Stunned");
+            }
+        }
     }
 
     //Get functions
@@ -74,5 +129,15 @@ public class Player : BaseScript
         inputs.Add(WalkLeftInput);
         inputs.Add(WalkDownInput);
         inputs.Add(WalkRightInput);
+    }
+
+    public GuyState GetGuyState()
+    {
+        return guyState;
+    }
+
+    public GuyState GetGhostState()
+    {
+        return guyState;
     }
 }
