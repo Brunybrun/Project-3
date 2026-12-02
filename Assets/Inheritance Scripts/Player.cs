@@ -15,18 +15,21 @@ public class Player : BaseScript
     private Animator playerAnim;
     private float Speed = 4f;
 
+    private GameObject aliveGuy;
+    private GameObject ghostguy;
+
     //Spawnpoints
     private GameObject guySpawn;
     public Vector3 guySpawnPointPosition;
     private SpriteRenderer guySpawnSR;
 
     private GameObject ghostSpawn1;
-    public Vector3 ghostSpawnPointPosition1;
+    public static Vector3 ghostSpawnPointPosition1;
     private SpriteRenderer ghostSpawnSR1;
     private GameObject ghostSpawn2;
-    public Vector3 ghostSpawnPointPosition2;
+    public static Vector3 ghostSpawnPointPosition2;
     private SpriteRenderer ghostSpawnSR2;
-    public Vector3 currentGhostSpawn;
+    public static Vector3 currentGhostSpawn;
 
     //Inputs
     private InputAction WalkUpInput;
@@ -48,6 +51,9 @@ public class Player : BaseScript
         WalkLeftInput = InputSystem.actions.FindAction("Walk Left");
         WalkDownInput = InputSystem.actions.FindAction("Walk Down");
         WalkRightInput = InputSystem.actions.FindAction("Walk Right");
+
+        aliveGuy = GameObject.Find("NewAliveGuy");
+        ghostguy = GameObject.Find("NewGhostGuy");
 
         guySpawn = GameObject.Find("NewAliveGuySpawn");
         guySpawnSR = guySpawn.GetComponent<SpriteRenderer>();
@@ -140,7 +146,12 @@ public class Player : BaseScript
     //Move Ghost to Spawn
     public void MoveGhost()
     {
+        ghostguy.transform.position = currentGhostSpawn;
+    }
 
+    public void MoveGuy()
+    {
+        aliveGuy.transform.position = guySpawnPointPosition;
     }
 
     //Get functions

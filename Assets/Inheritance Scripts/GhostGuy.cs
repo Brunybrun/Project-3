@@ -74,6 +74,9 @@ public class GhostGuy : Player
         {
             SettingState(GuyState.None, GhostState.Stunned);
             SettingState(GuyState.Moving);
+            SwitchGhostSpawn();
+            MoveGhost();
+            MoveGuy();
         }
     }
 }

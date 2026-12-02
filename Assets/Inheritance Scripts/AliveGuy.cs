@@ -79,6 +79,7 @@ public class AliveGuy : Player
         {
             SettingState(GuyState.Dead);
             SwitchGhostSpawn();
+            MoveGhost();
         }
         if (collision.gameObject.tag == "Flag")
         {
