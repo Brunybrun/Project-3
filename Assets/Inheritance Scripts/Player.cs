@@ -57,28 +57,29 @@ public class Player : BaseScript
         WalkDownInput = InputSystem.actions.FindAction("Walk Down");
         WalkRightInput = InputSystem.actions.FindAction("Walk Right");
 
-        aliveGuy = GameObject.Find("NewAliveGuy");
-        ghostguy = GameObject.Find("NewGhostGuy");
+        aliveGuy = GameObject.Find("AliveGuy");
+        ghostguy = GameObject.Find("GhostGuy");
 
         startAtSpawn = true;
-        guySpawn = GameObject.Find("NewAliveGuySpawn");
+        guySpawn = GameObject.Find("AliveGuySpawn");
         guySpawnSR = guySpawn.GetComponent<SpriteRenderer>();
         guySpawnSR.enabled = false;
         guySpawnPointPosition = guySpawn.transform.position;
 
-        ghostSpawn1 = GameObject.Find("NewGhostSpawnPoints/NewGhostGuySpawn1");
+        ghostSpawn1 = GameObject.Find("GhostSpawnPoints/GhostGuySpawn1");
         ghostSpawnPointPosition1 = ghostSpawn1.transform.position;
-        ghostSpawn2 = GameObject.Find("NewGhostSpawnPoints/NewGhostGuySpawn2");
+        ghostSpawnSR1 = ghostSpawn1.GetComponent<SpriteRenderer>();
+        ghostSpawnSR1.enabled = false;
+        ghostSpawn2 = GameObject.Find("GhostSpawnPoints/GhostGuySpawn2");
+        ghostSpawnSR2 = ghostSpawn2.GetComponent<SpriteRenderer>();
+        ghostSpawnSR2.enabled = false;
         ghostSpawnPointPosition2 = ghostSpawn2.transform.position;
         currentGhostSpawn = ghostSpawnPointPosition2;
 
-        checkpoint = GameObject.Find("NewCheckpoint");
+        checkpoint = GameObject.Find("Checkpoint");
         checkpointPosition = checkpoint.transform.position;
-    }
-
-    void Update()
-    {
-
+        checkpointSR = checkpoint.GetComponent<SpriteRenderer>();
+        checkpointSR.enabled = false;
     }
 
     //The different alive guy states
@@ -170,11 +171,6 @@ public class Player : BaseScript
         }
     }
 
-    public void UpdateGuySpawn()
-    {
-
-    }
-
     //Get functions
     public Rigidbody2D GetRB()
     {
@@ -215,5 +211,20 @@ public class Player : BaseScript
     public GhostState GetGhostState()
     {
         return ghostState;
+    }
+
+    public Transform GetGuyOrGhostTransform(int choose)
+    {
+        Transform choosen;
+        if (choose == 1)
+        {
+            choosen = aliveGuy.transform;
+            return choosen;
+        }
+        else
+        {
+            choosen = ghostguy.transform;
+            return choosen;
+        }
     }
 }

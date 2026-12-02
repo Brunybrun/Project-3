@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 768448503605115878}
   - component: {fileID: 538546575891007079}
   m_Layer: 0
-  m_Name: PlayerSpawnPoint
+  m_Name: OldPlayerSpawnPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

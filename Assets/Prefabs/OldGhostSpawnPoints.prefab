@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 180373155628762421}
   - component: {fileID: 978342845239148567}
   m_Layer: 0
-  m_Name: GhostSpawnPoints
+  m_Name: OldGhostSpawnPoints
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
