@@ -12,9 +12,8 @@ public class Player : BaseScript
     public static GhostState ghostState = GhostState.Normal;
     private Rigidbody2D RB;
     private SpriteRenderer SR;
-    private float Speed = 4f;
     private Animator playerAnim;
-    public bool hit;
+    private float Speed = 4f;
 
     //Inputs
     private InputAction WalkUpInput;
@@ -43,6 +42,7 @@ public class Player : BaseScript
 
     }
 
+    //The different alive guy states
     public enum GuyState
     {
         None = 0,
@@ -51,7 +51,7 @@ public class Player : BaseScript
         Dead = 3
     }
 
-    //The different player states
+    //The different ghost states
     public enum GhostState
     {
         None = 0,
@@ -65,6 +65,7 @@ public class Player : BaseScript
         RB.linearVelocity = Vector2.zero;
     }
 
+    //Sets states for both the alive guy and ghost guy
     public void SettingState(GuyState As = GuyState.None, GhostState Gs = GhostState.None)
     {
         if (guyState == As) return;
@@ -136,8 +137,8 @@ public class Player : BaseScript
         return guyState;
     }
 
-    public GuyState GetGhostState()
+    public GhostState GetGhostState()
     {
-        return guyState;
+        return ghostState;
     }
 }

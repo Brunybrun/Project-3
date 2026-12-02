@@ -72,28 +72,6 @@ public class AliveGuy : Player
         SettingState(s, GhostState.None);
     }
 
-    //The different player states
-    
-
-    //Sets the player state
-    public void SetState(GuyState s)
-    {
-        if (guyState == s) return;
-        guyState = s;
-        if (guyState == GuyState.Idle)
-        {
-            guyAnim.Play("Idle");
-        }
-        if (guyState == GuyState.Moving)
-        {
-            guyAnim.Play("Moving");
-        }
-        else if (guyState == GuyState.Dead)
-        {
-            guyAnim.Play("Dead");
-        }
-    }
-
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.tag == "Hazard")

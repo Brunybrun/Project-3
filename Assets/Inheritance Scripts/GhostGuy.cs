@@ -56,7 +56,7 @@ public class GhostGuy : Player
             vel.x -= gSpeed;
             GSR.flipX = true;
         }
-        SetState(s);
+        SettingState(GuyState.None, s);
         GRB.linearVelocity = vel;
     }
 
@@ -64,22 +64,7 @@ public class GhostGuy : Player
     {
         base.NoPlayerMovement();
         GhostState s = GhostState.Stunned;
-        SetState(s);
-    }
-
-    //Sets the player state
-    public void SetState(GhostState s)
-    {
-        if (ghostState == s) return;
-        ghostState = s;
-        if (ghostState == GhostState.Normal)
-        {
-            ghostAnim.Play("Normal");
-        }
-        if (ghostState == GhostState.Stunned)
-        {
-            ghostAnim.Play("Stunned");
-        }
+        SettingState(GuyState.None, s);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
