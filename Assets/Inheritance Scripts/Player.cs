@@ -20,6 +20,14 @@ public class Player : BaseScript
     public Vector3 guySpawnPointPosition;
     private SpriteRenderer guySpawnSR;
 
+    private GameObject ghostSpawn1;
+    public Vector3 ghostSpawnPointPosition1;
+    private SpriteRenderer ghostSpawnSR1;
+    private GameObject ghostSpawn2;
+    public Vector3 ghostSpawnPointPosition2;
+    private SpriteRenderer ghostSpawnSR2;
+    public Vector3 currentGhostSpawn;
+
     //Inputs
     private InputAction WalkUpInput;
     private InputAction WalkLeftInput;
@@ -40,10 +48,17 @@ public class Player : BaseScript
         WalkLeftInput = InputSystem.actions.FindAction("Walk Left");
         WalkDownInput = InputSystem.actions.FindAction("Walk Down");
         WalkRightInput = InputSystem.actions.FindAction("Walk Right");
+
         guySpawn = GameObject.Find("NewAliveGuySpawn");
         guySpawnSR = guySpawn.GetComponent<SpriteRenderer>();
         guySpawnSR.enabled = false;
         guySpawnPointPosition = guySpawn.transform.position;
+
+        ghostSpawn1 = GameObject.Find("NewGhostSpawnPoints/NewGhostGuySpawn1");
+        ghostSpawnPointPosition1 = ghostSpawn1.transform.position;
+        ghostSpawn2 = GameObject.Find("NewGhostSpawnPoints/NewGhostGuySpawn2");
+        ghostSpawnPointPosition2 = ghostSpawn2.transform.position;
+        currentGhostSpawn = ghostSpawnPointPosition2;
     }
 
     void Update()
@@ -107,6 +122,25 @@ public class Player : BaseScript
                 playerAnim.Play("Stunned");
             }
         }
+    }
+
+    //Switch Ghost Spawn
+    public void SwitchGhostSpawn()
+    {
+        if (currentGhostSpawn == ghostSpawnPointPosition2)
+        {
+            currentGhostSpawn = ghostSpawnPointPosition1;
+        }
+        else if (currentGhostSpawn == ghostSpawnPointPosition1)
+        {
+            currentGhostSpawn = ghostSpawnPointPosition2;
+        }
+    }
+
+    //Move Ghost to Spawn
+    public void MoveGhost()
+    {
+
     }
 
     //Get functions

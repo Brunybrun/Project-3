@@ -18,6 +18,7 @@ public class GhostGuy : Player
         gSpeed = GetSpeed() - 1f;
         //Gets the inputs from parent class
         GetInputs(Inputs);
+        GRB.transform.position = currentGhostSpawn;
     }
 
     // Update is called once per frame

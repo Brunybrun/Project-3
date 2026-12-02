@@ -78,6 +78,7 @@ public class AliveGuy : Player
         if (collision.gameObject.tag == "Hazard")
         {
             SettingState(GuyState.Dead);
+            SwitchGhostSpawn();
         }
         if (collision.gameObject.tag == "Flag")
         {
