@@ -20,11 +20,12 @@ public class AliveGuy : Player
         pSpeed = GetSpeed();
         //Gets the inputs from parent class
         GetInputs(Inputs);
+        PRB.transform.position = guySpawnPointPosition;
     }
 
     void Update()
     {
-        if (ghostState == GhostState.Stunned)
+        if (guyState != GuyState.Dead)
         {
             PlayerMovement();
         }

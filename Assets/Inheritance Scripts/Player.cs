@@ -15,6 +15,11 @@ public class Player : BaseScript
     private Animator playerAnim;
     private float Speed = 4f;
 
+    //Spawnpoints
+    private GameObject guySpawn;
+    public Vector3 guySpawnPointPosition;
+    private SpriteRenderer guySpawnSR;
+
     //Inputs
     private InputAction WalkUpInput;
     private InputAction WalkLeftInput;
@@ -35,6 +40,10 @@ public class Player : BaseScript
         WalkLeftInput = InputSystem.actions.FindAction("Walk Left");
         WalkDownInput = InputSystem.actions.FindAction("Walk Down");
         WalkRightInput = InputSystem.actions.FindAction("Walk Right");
+        guySpawn = GameObject.Find("NewAliveGuySpawn");
+        guySpawnSR = guySpawn.GetComponent<SpriteRenderer>();
+        guySpawnSR.enabled = false;
+        guySpawnPointPosition = guySpawn.transform.position;
     }
 
     void Update()
