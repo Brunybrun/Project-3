@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 226701719319157486}
   - component: {fileID: 1368867319681728491}
-  - component: {fileID: 7012349713887293414}
+  - component: {fileID: 7407649250337526979}
   - component: {fileID: 5535936958127463453}
   - component: {fileID: 3893407305327406869}
   - component: {fileID: 894995667081393616}
@@ -95,7 +95,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &7012349713887293414
+--- !u!114 &7407649250337526979
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -104,10 +104,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 3657834698012512925}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72ecf698de771da4b976df027e40351e, type: 3}
+  m_Script: {fileID: 11500000, guid: 10a570957ca8b6d48861274cc7867db3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObstacleScript
-  RB: {fileID: 5535936958127463453}
+  m_EditorClassIdentifier: Assembly-CSharp::Spike
+  number: 1
   Speed: 0
   vertical: 0
   stationary: 0

@@ -397,6 +397,10 @@ PrefabInstance:
       propertyPath: Speed
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 7407649250337526979, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: Speed
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -675,6 +679,14 @@ PrefabInstance:
       propertyPath: vertical
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7407649250337526979, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: Speed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407649250337526979, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: vertical
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -745,6 +757,14 @@ PrefabInstance:
       propertyPath: vertical
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7407649250337526979, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: Speed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407649250337526979, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: vertical
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -807,6 +827,14 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7012349713887293414, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: vertical
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407649250337526979, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: Speed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407649250337526979, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
       propertyPath: vertical
       value: 1
       objectReference: {fileID: 0}
@@ -7720,6 +7748,14 @@ PrefabInstance:
       propertyPath: vertical
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7407649250337526979, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: Speed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407649250337526979, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: vertical
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7793,6 +7829,14 @@ PrefabInstance:
     - target: {fileID: 7012349713887293414, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
       propertyPath: stationary
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407649250337526979, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: Speed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407649250337526979, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: vertical
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7972,6 +8016,10 @@ PrefabInstance:
       value: Spike (5)
       objectReference: {fileID: 0}
     - target: {fileID: 7012349713887293414, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: Speed
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7407649250337526979, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
       propertyPath: Speed
       value: 7
       objectReference: {fileID: 0}
@@ -8329,6 +8377,10 @@ PrefabInstance:
       propertyPath: Speed
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 7407649250337526979, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: Speed
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8676,6 +8728,10 @@ PrefabInstance:
     - target: {fileID: 8254541241867580173, guid: 4a55fa83c103123468b90af1cb12de68, type: 3}
       propertyPath: m_Name
       value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 8986382120372044333, guid: 4a55fa83c103123468b90af1cb12de68, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
