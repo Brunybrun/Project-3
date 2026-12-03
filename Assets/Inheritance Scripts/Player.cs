@@ -36,7 +36,6 @@ public class Player : BaseScript
 
     private GameObject checkpoint;
     public static Vector3 checkpointPosition;
-    private SpriteRenderer checkpointSR;
 
     //Inputs
     private InputAction WalkUpInput;
@@ -79,9 +78,10 @@ public class Player : BaseScript
         currentGhostSpawn = ghostSpawnPointPosition2;
 
         checkpoint = GameObject.Find("Checkpoint");
-        checkpointPosition = checkpoint.transform.position;
-        checkpointSR = checkpoint.GetComponent<SpriteRenderer>();
-        checkpointSR.enabled = false;
+        if (checkpoint != null)
+        {
+            checkpointPosition = checkpoint.transform.position;
+        }
     }
 
     //The different alive guy states

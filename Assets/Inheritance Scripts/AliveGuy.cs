@@ -77,9 +77,12 @@ public class AliveGuy : Player
     {
         if (collision.gameObject.tag == "Hazard")
         {
-            SettingState(GuyState.Dead);
-            SwitchGhostSpawn();
-            MoveGhost();
+            if (guyState != GuyState.Dead)
+            {
+                SettingState(GuyState.Dead);
+                SwitchGhostSpawn();
+                MoveGhost();
+            }
         }
         if (collision.gameObject.tag == "Flag")
         {
@@ -88,6 +91,19 @@ public class AliveGuy : Player
         if (collision.gameObject.tag == "Checkpoint")
         {
             startAtSpawn = false;
+        }
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == "Enemy")
+        {
+            if (guyState != GuyState.Dead)
+            {
+                SettingState(GuyState.Dead);
+                SwitchGhostSpawn();
+                MoveGhost();
+            }
         }
     }
 }

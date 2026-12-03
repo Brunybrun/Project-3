@@ -8452,11 +8452,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4600698477122926075, guid: ccef9238cfe34a84eaa97e7980d32c94, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.8084364
+      value: -1.2202635
       objectReference: {fileID: 0}
     - target: {fileID: 4600698477122926075, guid: ccef9238cfe34a84eaa97e7980d32c94, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.015439999
+      value: 0.0135699995
       objectReference: {fileID: 0}
     - target: {fileID: 5119215145658059455, guid: ccef9238cfe34a84eaa97e7980d32c94, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8671,30 +8671,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5410433750151893644, guid: 4a55fa83c103123468b90af1cb12de68, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5946809205893604697, guid: 4a55fa83c103123468b90af1cb12de68, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5946809205893604697, guid: 4a55fa83c103123468b90af1cb12de68, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5946809205893604697, guid: 4a55fa83c103123468b90af1cb12de68, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5946809205893604697, guid: 4a55fa83c103123468b90af1cb12de68, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5946809205893604697, guid: 4a55fa83c103123468b90af1cb12de68, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5946809205893604697, guid: 4a55fa83c103123468b90af1cb12de68, type: 3}
-      propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8254541241867580173, guid: 4a55fa83c103123468b90af1cb12de68, type: 3}
