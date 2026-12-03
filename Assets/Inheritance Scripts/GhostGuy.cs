@@ -11,8 +11,10 @@ public class GhostGuy : Player
     private Animator ghostAnim;
     private List<InputAction> Inputs = new List<InputAction>();
     private float gSpeed;
-    void Start()
+
+    public override void OnStart()
     {
+        base.OnStart();
         GRB = GetRB();
         GSR = GetSR();
         ghostAnim = GetAnim();

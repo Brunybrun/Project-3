@@ -12,8 +12,15 @@ public class AliveGuy : Player
     private Animator guyAnim;
     private List<InputAction> Inputs = new List<InputAction>();
     private float pSpeed;
-    void Start()
+
+    public void Awake()
     {
+        aliveGuyTarget = this;
+    }
+
+    public override void OnStart()
+    {
+        base.OnStart();
         PRB = GetRB();
         PSR = GetSR();
         guyAnim = GetAnim();

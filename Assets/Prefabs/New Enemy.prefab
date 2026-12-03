@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 4532168691240760405}
   - component: {fileID: 704653785092127423}
   - component: {fileID: 4830067859789193929}
-  - component: {fileID: 2145676794654499240}
   m_Layer: 0
   m_Name: TargetRadius
   m_TagString: Untagged
@@ -157,19 +156,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &2145676794654499240
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1838656423194015037}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d0be24dfa791674eb8e83692cd10990, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TargetRadiusScript
-  move: 0
 --- !u!1 &5880913677795819844
 GameObject:
   m_ObjectHideFlags: 0
@@ -180,7 +166,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8493789449805520117}
   - component: {fileID: 1163575367533703488}
-  - component: {fileID: 3903580358491227747}
   m_Layer: 0
   m_Name: EnemySpawn
   m_TagString: Untagged
@@ -262,20 +247,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &3903580358491227747
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5880913677795819844}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be571340dcfe1ca4e94cf66a8c7998f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawn
-  spawnpoint: {fileID: 5880913677795819844}
-  SR: {fileID: 1163575367533703488}
 --- !u!1 &8564749649592593213
 GameObject:
   m_ObjectHideFlags: 0
@@ -285,7 +256,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7458192249362048059}
-  - component: {fileID: 1794524938716159992}
   m_Layer: 0
   m_Name: New Enemy
   m_TagString: Untagged
@@ -311,28 +281,6 @@ Transform:
   - {fileID: 8493789449805520117}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1794524938716159992
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8564749649592593213}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8e7d59647e93d484d843157b9813fcac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TempAiScript
-  Target: {fileID: 0}
-  State: 2
-  ERB: {fileID: 1885593814417232856}
-  TRRB: {fileID: 4830067859789193929}
-  Enemy: {fileID: 9174540651671457545}
-  TargetRadius: {fileID: 2145676794654499240}
-  spawnpoint: {fileID: 5880913677795819844}
-  SPSR: {fileID: 1163575367533703488}
-  TRSR: {fileID: 4532168691240760405}
-  Scale: 0
 --- !u!1 &9174540651671457545
 GameObject:
   m_ObjectHideFlags: 0
@@ -344,10 +292,9 @@ GameObject:
   - component: {fileID: 5310133387500825887}
   - component: {fileID: 1474010320496677715}
   - component: {fileID: 7968122154669816185}
-  - component: {fileID: 5594053816976977122}
   - component: {fileID: 1885593814417232856}
   - component: {fileID: 2805195650284623127}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: AngryEnemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -450,29 +397,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &5594053816976977122
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9174540651671457545}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 60e75e90a357f4b419e00f22fbe58124, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AiScript
-  Target: {fileID: 0}
-  State: 2
-  Anim: {fileID: 7968122154669816185}
-  ERB: {fileID: 1885593814417232856}
-  TRRB: {fileID: 4830067859789193929}
-  Enemy: {fileID: 9174540651671457545}
-  TargetRadius: {fileID: 2145676794654499240}
-  spawnpoint: {fileID: 5880913677795819844}
-  SPSR: {fileID: 1163575367533703488}
-  TRSR: {fileID: 4532168691240760405}
-  Scale: 9
 --- !u!50 &1885593814417232856
 Rigidbody2D:
   serializedVersion: 5

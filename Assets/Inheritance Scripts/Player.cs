@@ -23,7 +23,7 @@ public class Player : BaseScript
 
     //Spawnpoints
     private GameObject guySpawn;
-    public Vector3 guySpawnPointPosition;
+    public static Vector3 guySpawnPointPosition;
     private SpriteRenderer guySpawnSR;
 
     private GameObject ghostSpawn1;
@@ -43,13 +43,12 @@ public class Player : BaseScript
     private InputAction WalkDownInput;
     private InputAction WalkRightInput;
 
-    //Note to self, if the parent script (Such as this one) has a start function,
-    //and the child also has a start function, the child script will overwrite the
-    //parent's start function, so I need to make an OnStart() function so that the
-    //child script can let the parent run its start function as well as have its
-    //own start function to run script specific code
+    void Start()
+    {
+        OnStart();
+    }
 
-    void Awake()
+    public virtual void OnStart()
     {
         guyState = GuyState.Idle;
         ghostState = GhostState.Stunned;

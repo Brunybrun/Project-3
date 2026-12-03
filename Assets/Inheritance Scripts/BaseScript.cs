@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class BaseScript : MonoBehaviour
 {
-    public int number = 1;
+    public int numnum = 1;
+    public static AliveGuy aliveGuyTarget;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

@@ -324,7 +324,7 @@ GameObject:
   - component: {fileID: 4358470752980628035}
   - component: {fileID: 8397014293172642377}
   - component: {fileID: 8790371833935138058}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: AngryEnemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}

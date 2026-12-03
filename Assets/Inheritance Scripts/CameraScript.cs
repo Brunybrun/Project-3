@@ -4,8 +4,10 @@ using Unity.Cinemachine;
 public class CameraScript : Player
 {
     private CinemachineCamera Camera;
-    void Start()
+
+    public override void OnStart()
     {
+        base.OnStart();
         Camera = GetComponent<CinemachineCamera>();
     }
 
