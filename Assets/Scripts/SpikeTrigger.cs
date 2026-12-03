@@ -1,12 +1,14 @@
 using UnityEngine;
 
-public class SpikeTrigger : MonoBehaviour
+public class SpikeTrigger : Hazard
 {
-    private SpriteRenderer SR;
+    private SpikeTrigger ST;
+    private SpriteRenderer STSR;
 
     private void Awake()
     {
-        SR = GetComponent<SpriteRenderer>();
-        SR.enabled = false;
+        ST = this;
+        STSR = ST.GetComponent<SpriteRenderer>();
+        STSR.enabled = false;
     }
 }

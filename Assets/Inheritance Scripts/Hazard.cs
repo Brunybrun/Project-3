@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class Hazard : BaseScript
 {
-    private SpriteRenderer SR;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -13,10 +12,5 @@ public class Hazard : BaseScript
     void Update()
     {
         
-    }
-
-    public SpriteRenderer GetSR()
-    {
-        return SR;
     }
 }
