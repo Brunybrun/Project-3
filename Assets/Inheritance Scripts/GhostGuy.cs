@@ -33,7 +33,7 @@ public class GhostGuy : Player
         }
         else if (ghostState == GhostState.Stunned)
         {
-            NoPlayerMovement();
+            NoPlayerMovement(GRB);
         }
     }
 
@@ -64,9 +64,9 @@ public class GhostGuy : Player
         GRB.linearVelocity = vel;
     }
 
-    public override void NoPlayerMovement()
+    public override void NoPlayerMovement(Rigidbody2D rb)
     {
-        base.NoPlayerMovement();
+        base.NoPlayerMovement(rb);
         GhostState s = GhostState.Stunned;
         SettingState(GuyState.None, s);
     }

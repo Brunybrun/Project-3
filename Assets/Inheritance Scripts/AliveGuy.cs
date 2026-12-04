@@ -38,7 +38,7 @@ public class AliveGuy : Player
         }
         else if (guyState == GuyState.Dead)
         {
-            NoPlayerMovement();
+            NoPlayerMovement(PRB);
         }
     }
 
@@ -73,9 +73,9 @@ public class AliveGuy : Player
         PRB.linearVelocity = vel;
     }
 
-    public override void NoPlayerMovement()
+    public override void NoPlayerMovement(Rigidbody2D prb)
     {
-        base.NoPlayerMovement();
+        base.NoPlayerMovement(prb);
         GuyState s = GuyState.Dead;
         SettingState(s, GhostState.None);
     }

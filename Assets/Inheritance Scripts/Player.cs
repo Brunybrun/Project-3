@@ -11,8 +11,6 @@ public class Player : BaseScript
     //Variables used for the player base script
     public static GuyState guyState = GuyState.Idle;
     public static GhostState ghostState = GhostState.Normal;
-    private Rigidbody2D RB;
-    private SpriteRenderer SR;
     private Animator playerAnim;
     private float Speed = 4f;
     public static bool startAtSpawn;
@@ -101,9 +99,9 @@ public class Player : BaseScript
     }
 
     //This is for when the player gets hit, meaning that they can't move anymore while dead
-    public virtual void NoPlayerMovement()
+    public virtual void NoPlayerMovement(Rigidbody2D rb)
     {
-        RB.linearVelocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
     }
 
     //Sets states for both the alive guy and ghost guy
@@ -187,18 +185,6 @@ public class Player : BaseScript
         }
     }
     //Get functions
-    public Rigidbody2D GetRB()
-    {
-        if (RB == null) RB = GetComponent<Rigidbody2D>();
-        return RB;
-    }
-
-    public SpriteRenderer GetSR()
-    {
-        if (SR == null) SR = GetComponent<SpriteRenderer>();
-        return SR;
-    }
-
     public Animator GetAnim()
     {
         if (playerAnim == null) playerAnim = GetComponent<Animator>();

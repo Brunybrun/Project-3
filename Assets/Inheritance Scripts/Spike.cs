@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Spike : Hazard
 {
-    private Rigidbody2D RB;
+    private Rigidbody2D SRB;
     [SerializeField] int Speed;
     [SerializeField] bool vertical;
     [SerializeField] bool stationary;
@@ -11,7 +11,7 @@ public class Spike : Hazard
 
     void Update()
     {
-        RB = GetComponent<Rigidbody2D>();
+        SRB = GetRB();
         if (stationary == false)
         {
             if (vertical)
@@ -36,7 +36,7 @@ public class Spike : Hazard
         {
             vel.y -= Speed;
         }
-        RB.linearVelocity = vel;
+        SRB.linearVelocity = vel;
     }
 
     private void MoveHorizontally()
@@ -50,7 +50,7 @@ public class Spike : Hazard
         {
             vel.x -= Speed;
         }
-        RB.linearVelocity = vel;
+        SRB.linearVelocity = vel;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
