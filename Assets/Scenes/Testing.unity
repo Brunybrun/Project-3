@@ -11286,6 +11286,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: New Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 8993408261506884779, guid: 11ff6b74c95a72b4faa74ba11c0a314c, type: 3}
+      propertyPath: radiusScale
+      value: 10
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

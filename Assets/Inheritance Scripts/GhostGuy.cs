@@ -80,6 +80,7 @@ public class GhostGuy : Player
             SwitchGhostSpawn();
             MoveGhost();
             MoveGuy();
+            enemyMove = true;
         }
     }
 

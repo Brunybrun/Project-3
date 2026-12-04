@@ -4,6 +4,7 @@ public class BaseScript : MonoBehaviour
 {
     public int numnum = 1;
     public static AliveGuy aliveGuyTarget;
+    public static bool enemyMove;
     private Rigidbody2D RB;
     private SpriteRenderer SR;
 

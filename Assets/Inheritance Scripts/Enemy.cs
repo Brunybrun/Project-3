@@ -3,20 +3,58 @@ using UnityEngine;
 public class Enemy : Hazard
 {
     private EnemyState State = EnemyState.Looking;
-    public static Animator Anim;
+    public static Animator anim;
     private TargetRadiusScript TargetRadius;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public static bool inRange;
+    private bool isTrue = true;
+
+    void Start()
+    {
+        OnStart();
+    }
     public override void OnStart()
     {
-        base.OnStart();
-        Anim = transform.GetChild(0).GetComponent<Animator>();
         Debug.Log("Enemy here");
     }
 
-    // Update is called once per frame
-    void Update()
+    //Enemy Movement
+    public void ChasePlayer(AliveGuy Target, GameObject Enemy, GameObject EnemyRadius, GameObject Spawnpoint, float Speed)
     {
-        
+        if (Target == null) return;
+        EnemyState es = EnemyState.Looking;
+        //Does a check to see if the player is within the radius of the enemy
+        if (inRange)
+        {
+            //While the player isn't hit, chase the player. If the player is hit, stop chasing and move back to enemy spawnpoint
+            if (enemyMove)
+            {
+                Vector3 offset = Target.transform.position - Enemy.transform.position;
+                Enemy.GetComponent<Rigidbody2D>().linearVelocity = offset.normalized * Speed;
+                es = EnemyState.Angry;
+            }
+            else if (enemyMove == false)
+            {
+                Enemy.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+                EnemyRadius.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+                //Keeps both the enemy and the radius to stay put in its spawn location
+                //Enemy.transform.position = spawnpoint.transform.position;
+                es = EnemyState.Sleeping;
+            }
+        }
+        else if (inRange == false)
+        {
+            Enemy.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+            if (enemyMove)
+            {
+                es = EnemyState.Looking;
+            }
+            else
+            {
+                es = EnemyState.Sleeping;
+            }
+        }
+        SetState(es);
+        EnemyRadius.transform.position = Enemy.transform.position;
     }
 
     public enum EnemyState
@@ -33,22 +71,32 @@ public class Enemy : Hazard
         State = s;
         if (State == EnemyState.Angry)
         {
-            Anim.Play("Angry");
+            anim.Play("Angry");
         }
         else if (State == EnemyState.Looking)
         {
-            Anim.Play("Looking");
+            anim.Play("Looking");
         }
         else if (State == EnemyState.Sleeping)
         {
-            Anim.Play("Sleeping");
+            anim.Play("Sleeping");
         }
     }
 
-    //Get functions
+    //Get and Set functions
     public Animator GetAnim()
     {
-        if (Anim == null) Anim = GetComponent<Animator>();
-        return Anim;
+        if (anim == null) anim = GetComponent<Animator>();
+        return anim;
+    }
+
+    public void SetInRange(bool InRange)
+    {
+        inRange = InRange;
+    }
+
+    public void SetAnim(Animator Anim)
+    {
+        anim = Anim;
     }
 }

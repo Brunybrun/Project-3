@@ -10,8 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 3329301452167000564}
   - component: {fileID: 4532168691240760405}
-  - component: {fileID: 704653785092127423}
   - component: {fileID: 4830067859789193929}
+  - component: {fileID: 704653785092127423}
+  - component: {fileID: 3292777041509053355}
   m_Layer: 0
   m_Name: TargetRadius
   m_TagString: Untagged
@@ -93,6 +94,33 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!50 &4830067859789193929
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1838656423194015037}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!58 &704653785092127423
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -129,33 +157,21 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
---- !u!50 &4830067859789193929
-Rigidbody2D:
-  serializedVersion: 5
+--- !u!114 &3292777041509053355
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1838656423194015037}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 0
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 4
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3846952669548bd449f4832d8f22a566, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AliveEnemyRadius
+  numnum: 1
+  radiusScale: 0
+  target: {fileID: 0}
 --- !u!1 &5880913677795819844
 GameObject:
   m_ObjectHideFlags: 0
@@ -295,7 +311,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AliveEnemy
   numnum: 1
-  radiusScale: 0
+  radiusScale: 1
+  target: {fileID: 0}
 --- !u!1 &9174540651671457545
 GameObject:
   m_ObjectHideFlags: 0

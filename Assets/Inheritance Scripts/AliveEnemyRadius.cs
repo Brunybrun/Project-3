@@ -1,0 +1,26 @@
+using UnityEngine;
+
+public class AliveEnemyRadius : AliveEnemy
+{
+    public override void OnStart()
+    {
+        
+    }
+    //Allows the enemy to start moving
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.tag == "Player")
+        {
+             SetInRange(true);
+        }
+    }
+
+    //Stops the enemy from moving
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.tag == "Player")
+        {
+            SetInRange(false);
+        }
+    }
+}

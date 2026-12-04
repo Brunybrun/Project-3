@@ -25,8 +25,7 @@ public class AliveGuy : Player
         PSR = GetSR();
         guyAnim = GetAnim();
         pSpeed = GetSpeed();
-        //Gets the inputs from parent class
-        GetInputs(Inputs);
+        GetInputs(Inputs); //Gets the inputs from parent class
         PRB.transform.position = guySpawnPointPosition;
     }
 
@@ -89,6 +88,7 @@ public class AliveGuy : Player
                 SettingState(GuyState.Dead);
                 SwitchGhostSpawn();
                 MoveGhost();
+                enemyMove = false;
             }
         }
         if (collision.gameObject.tag == "Flag")
@@ -110,6 +110,7 @@ public class AliveGuy : Player
                 SettingState(GuyState.Dead);
                 SwitchGhostSpawn();
                 MoveGhost();
+                enemyMove = false;
             }
         }
     }
