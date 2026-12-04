@@ -2,28 +2,26 @@ using UnityEngine;
 
 public class Enemy : Hazard
 {
-    private EnemyState State = EnemyState.Looking;
-    public static Animator anim;
-    private TargetRadiusScript TargetRadius;
-    public static bool inRange;
+    public EnemyState State = EnemyState.Looking;
+    public static Animator Anim;
     private bool isTrue = true;
-
     void Start()
     {
         OnStart();
     }
     public override void OnStart()
     {
+        Anim = transform.GetChild(0).GetComponent<Animator>();
         Debug.Log("Enemy here");
     }
 
     //Enemy Movement
-    public void ChasePlayer(AliveGuy Target, GameObject Enemy, GameObject EnemyRadius, GameObject Spawnpoint, float Speed)
+    public virtual void ChasePlayer(AliveGuy Target, GameObject Enemy, GameObject EnemyRadius, GameObject Spawnpoint, float Speed, bool InRange)
     {
         if (Target == null) return;
         EnemyState es = EnemyState.Looking;
         //Does a check to see if the player is within the radius of the enemy
-        if (inRange)
+        if (InRange)
         {
             //While the player isn't hit, chase the player. If the player is hit, stop chasing and move back to enemy spawnpoint
             if (enemyMove)
@@ -41,7 +39,7 @@ public class Enemy : Hazard
                 es = EnemyState.Sleeping;
             }
         }
-        else if (inRange == false)
+        else if (InRange == false)
         {
             Enemy.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
             if (enemyMove)
@@ -71,32 +69,22 @@ public class Enemy : Hazard
         State = s;
         if (State == EnemyState.Angry)
         {
-            anim.Play("Angry");
+            Anim.Play("Angry");
         }
         else if (State == EnemyState.Looking)
         {
-            anim.Play("Looking");
+            Anim.Play("Looking");
         }
         else if (State == EnemyState.Sleeping)
         {
-            anim.Play("Sleeping");
+            Anim.Play("Sleeping");
         }
     }
 
     //Get and Set functions
     public Animator GetAnim()
     {
-        if (anim == null) anim = GetComponent<Animator>();
-        return anim;
-    }
-
-    public void SetInRange(bool InRange)
-    {
-        inRange = InRange;
-    }
-
-    public void SetAnim(Animator Anim)
-    {
-        anim = Anim;
+        if (Anim == null) Anim = GetComponent<Animator>();
+        return Anim;
     }
 }

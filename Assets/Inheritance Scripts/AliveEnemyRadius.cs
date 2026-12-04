@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class AliveEnemyRadius : AliveEnemy
 {
+    public bool range = true;
     public override void OnStart()
     {
         
@@ -11,7 +12,7 @@ public class AliveEnemyRadius : AliveEnemy
     {
         if (collision.gameObject.tag == "Player")
         {
-             SetInRange(true);
+            range = true;
         }
     }
 
@@ -20,7 +21,7 @@ public class AliveEnemyRadius : AliveEnemy
     {
         if (collision.gameObject.tag == "Player")
         {
-            SetInRange(false);
+            range = false;
         }
     }
 }
