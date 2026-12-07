@@ -3,26 +3,29 @@ using UnityEngine.UIElements;
 
 public class AliveEnemy : Enemy
 {
-    [SerializeField] float radiusScale;
+    [SerializeField] float radiusScale;//Allows me to change each enemy's radius
     private GameObject enemy;
     private GameObject enemyRadius;
     private GameObject spawnpoint;
     public AliveEnemyRadius aer;
-    private Animator enemyAnim;
-    private SpriteRenderer SPSR;
-    private SpriteRenderer TRSR;
-    private float speed = 3.5f;
     public AliveGuy target;
+    private float speed = 3.5f;
 
     public override void OnStart()
     {
         base.OnStart();
         if (target == null) target = aliveGuyTarget;
-        enemy = transform.GetChild(0).gameObject;
-        enemyRadius = transform.GetChild(1).gameObject;
+        //Getting the gameobjects and scripts
+        enemy = transform.GetChild(0).gameObject;//The enemy itself
+        enemyRadius = transform.GetChild(1).gameObject;//The enemy's radius
         aer = transform.GetChild(1).gameObject.GetComponent<AliveEnemyRadius>();
-        spawnpoint = transform.GetChild(2).gameObject;
-        enemyRadius.transform.localScale = new Vector3(radiusScale, radiusScale, radiusScale);
+        spawnpoint = transform.GetChild(2).gameObject;//Their spawnpoint location
+
+        enemyRadius.transform.localScale = new Vector3(radiusScale, radiusScale, radiusScale);//Sets the radius size to whatever I want
+
+        //The radius and spawnpoint turns invisible when game starts
+        enemyRadius.GetComponent<SpriteRenderer>().enabled = false;
+        spawnpoint.GetComponent<SpriteRenderer>().enabled = false;
     }
 
     // Update is called once per frame

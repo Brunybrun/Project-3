@@ -11366,11 +11366,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7458192249362048059, guid: 11ff6b74c95a72b4faa74ba11c0a314c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 7458192249362048059, guid: 11ff6b74c95a72b4faa74ba11c0a314c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7458192249362048059, guid: 11ff6b74c95a72b4faa74ba11c0a314c, type: 3}
       propertyPath: m_LocalPosition.z

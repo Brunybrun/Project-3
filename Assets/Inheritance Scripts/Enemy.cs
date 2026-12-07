@@ -34,7 +34,7 @@ public class Enemy : Hazard
                 Enemy.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
                 EnemyRadius.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
                 //Keeps both the enemy and the radius to stay put in its spawn location
-                //Enemy.transform.position = spawnpoint.transform.position;
+                Enemy.transform.position = Spawnpoint.transform.position;
                 es = EnemyState.Sleeping;
             }
         }
