@@ -14,7 +14,7 @@ public class AliveEnemy : Enemy
     public override void OnStart()
     {
         base.OnStart();
-        if (target == null) target = aliveGuyTarget;
+        if (target == null) target = aliveGuyTarget;//Used to get the position of the player
         //Getting the gameobjects and scripts
         enemy = transform.GetChild(0).gameObject;//The enemy itself
         enemyRadius = transform.GetChild(1).gameObject;//The enemy's radius
@@ -28,7 +28,6 @@ public class AliveEnemy : Enemy
         spawnpoint.GetComponent<SpriteRenderer>().enabled = false;
     }
 
-    // Update is called once per frame
     void Update()
     {
         ChasePlayer(target, enemy, enemyRadius, spawnpoint, speed, aer.range);

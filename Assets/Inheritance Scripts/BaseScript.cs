@@ -2,12 +2,12 @@ using UnityEngine;
 
 public class BaseScript : MonoBehaviour
 {
-    public int numnum = 1;
-    public static AliveGuy aliveGuyTarget;
-    public static bool enemyMove;
+    public static AliveGuy aliveGuyTarget;//The variable used to get the script of the alive guy for the enemy
+    public static bool enemyMove;//The variable used to check if the enemy has collided with the player
     private Rigidbody2D RB;
     private SpriteRenderer SR;
 
+    //Get functions
     public Rigidbody2D GetRB()
     {
         if (RB == null) RB = GetComponent<Rigidbody2D>();

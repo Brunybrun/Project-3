@@ -11,13 +11,12 @@ public class Enemy : Hazard
     public override void OnStart()
     {
         Anim = transform.GetChild(0).GetComponent<Animator>();
-        Debug.Log("Enemy here");
     }
 
     //Enemy Movement
     public virtual void ChasePlayer(AliveGuy Target, GameObject Enemy, GameObject EnemyRadius, GameObject Spawnpoint, float Speed, bool InRange)
     {
-        if (Target == null) return;
+        if (Target == null) return;//If there is no player, stops the function
         EnemyState es = EnemyState.Looking;
         //Does a check to see if the player is within the radius of the enemy
         if (InRange)
@@ -27,15 +26,14 @@ public class Enemy : Hazard
             {
                 Vector3 offset = Target.transform.position - Enemy.transform.position;
                 Enemy.GetComponent<Rigidbody2D>().linearVelocity = offset.normalized * Speed;
-                es = EnemyState.Angry;
+                es = EnemyState.Angry;//Becomes angry when chasing the player
             }
             else if (enemyMove == false)
             {
                 Enemy.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
                 EnemyRadius.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
-                //Keeps both the enemy and the radius to stay put in its spawn location
-                Enemy.transform.position = Spawnpoint.transform.position;
-                es = EnemyState.Sleeping;
+                Enemy.transform.position = Spawnpoint.transform.position;//Keeps both the enemy and the radius to stay put in its spawn location
+                es = EnemyState.Sleeping;//Used for when the player is a ghost
             }
         }
         else if (InRange == false)
@@ -43,15 +41,15 @@ public class Enemy : Hazard
             Enemy.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
             if (enemyMove)
             {
-                es = EnemyState.Looking;
+                es = EnemyState.Looking;//Uses the looking animation when player is not in range
             }
             else
             {
-                es = EnemyState.Sleeping;
+                es = EnemyState.Sleeping;//Used for when the player is a ghost
             }
         }
         SetState(es);
-        EnemyRadius.transform.position = Enemy.transform.position;
+        EnemyRadius.transform.position = Enemy.transform.position;//Ensures that the enemy radius is always moving with the enemy
     }
 
     public enum EnemyState
@@ -80,7 +78,7 @@ public class Enemy : Hazard
         }
     }
 
-    //Get and Set functions
+    //Get function
     public Animator GetAnim()
     {
         if (Anim == null) Anim = GetComponent<Animator>();

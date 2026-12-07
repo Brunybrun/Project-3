@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class AliveEnemyRadius : AliveEnemy
 {
-    public bool range = false;
+    public bool range = false;//Used to check if the player is colliding with the enemy radius
     public override void OnStart()
     {
         aer = this;
