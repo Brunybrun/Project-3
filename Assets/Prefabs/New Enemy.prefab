@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3292777041509053355}
   m_Layer: 0
   m_Name: TargetRadius
-  m_TagString: Untagged
+  m_TagString: TargetRadius
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -170,8 +170,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AliveEnemyRadius
   numnum: 1
+  State: 2
   radiusScale: 0
+  inRange: 1
   target: {fileID: 0}
+  range: 1
 --- !u!1 &5880913677795819844
 GameObject:
   m_ObjectHideFlags: 0
@@ -311,7 +314,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AliveEnemy
   numnum: 1
+  State: 2
   radiusScale: 1
+  inRange: 1
   target: {fileID: 0}
 --- !u!1 &9174540651671457545
 GameObject:

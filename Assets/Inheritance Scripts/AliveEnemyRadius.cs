@@ -2,10 +2,11 @@ using UnityEngine;
 
 public class AliveEnemyRadius : AliveEnemy
 {
-    public bool range = true;
+    public bool range = false;
     public override void OnStart()
     {
-        
+        aer = this;
+        range = false;
     }
     //Allows the enemy to start moving
     private void OnTriggerEnter2D(Collider2D collision)

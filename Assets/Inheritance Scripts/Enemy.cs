@@ -3,8 +3,7 @@ using UnityEngine;
 public class Enemy : Hazard
 {
     public EnemyState State = EnemyState.Looking;
-    public static Animator Anim;
-    private bool isTrue = true;
+    public Animator Anim;
     void Start()
     {
         OnStart();

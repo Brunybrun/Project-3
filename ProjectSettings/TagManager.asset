@@ -9,6 +9,7 @@ TagManager:
   - Checkpoint
   - SpikeTrigger
   - Enemy
+  - TargetRadius
   layers:
   - Default
   - TransparentFX
