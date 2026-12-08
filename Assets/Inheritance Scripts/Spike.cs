@@ -8,20 +8,40 @@ public class Spike : Hazard
     [SerializeField] bool stationary;
     [SerializeField] bool startLeft;
     [SerializeField] bool startDown;
+    [SerializeField] bool path;
+    private string direction;
+    [SerializeField] string initalDirection;
+    private bool initalMovement;
+
+    public override void OnStart()
+    {
+        base.OnStart();
+        direction = "";
+        initalMovement = true;
+    }
 
     void Update()
     {
         SRB = GetRB();
-        if (stationary == false)
+        if (path == false)
         {
-            if (vertical)
+            if (stationary == false)
             {
-                MoveVertically();
+                if (vertical)
+                {
+                    MoveVertically();
+                }
+                else
+                {
+                    MoveHorizontally();
+                }
             }
-            else
-            {
-                MoveHorizontally();
-            }
+        }
+        else if (path)
+        {
+            Debug.Log(initalMovement);
+            MoveWithPath();
+            StartDirection(initalDirection, initalMovement);
         }
     }
 
@@ -53,11 +73,83 @@ public class Spike : Hazard
         SRB.linearVelocity = vel;
     }
 
+    private void StartDirection(string d, bool go)
+    {
+        if (go == false) return;
+        Vector2 vel = Vector2.zero;
+        if ("Right" == d)
+        {
+            vel.x += Speed;
+        }
+        else if ("Left" == d)
+        {
+            vel.x -= Speed;
+        }
+        else if ("Up" == d)
+        {
+            vel.y += Speed;
+        }
+        else if ("Down" == d)
+        {
+            vel.y -= Speed;
+        }
+        else
+        {
+            Debug.Log("Mistyped Direction");
+        }
+        SRB.linearVelocity = vel;
+    }
+
+    private void MoveWithPath()
+    {
+        Vector2 vel = Vector2.zero;
+        if ("Right" == direction)
+        {
+            vel.x += Speed;
+        }
+        else if ("Left" == direction)
+        {
+            vel.x -= Speed;
+        }
+        else if ("Up" == direction)
+        {
+            vel.y += Speed;
+        }
+        else if ("Down" == direction)
+        {
+            vel.y -= Speed;
+        }
+        SRB.linearVelocity = vel;
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.tag == "SpikeTrigger")
         {
             Speed = Speed * -1;
+        }
+        if (path)
+        {
+            if (collision.gameObject.tag == "SpikeLeftTrigger")
+            {
+                initalMovement = false;
+                direction = "Left";
+            }
+            if (collision.gameObject.tag == "SpikeRightTrigger")
+            {
+                initalMovement = false;
+                direction = "Right";
+            }
+            if (collision.gameObject.tag == "SpikeUpTrigger")
+            {
+                initalMovement = false;
+                direction = "Up";
+            }
+            if (collision.gameObject.tag == "SpikeDownTrigger")
+            {
+                initalMovement = false;
+                direction = "Down";
+            }
         }
     }
 }

@@ -10,6 +10,10 @@ TagManager:
   - SpikeTrigger
   - Enemy
   - TargetRadius
+  - SpikeUpTrigger
+  - SpikeDownTrigger
+  - SpikeLeftTrigger
+  - SpikeRightTrigger
   layers:
   - Default
   - TransparentFX
