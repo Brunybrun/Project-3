@@ -87,12 +87,24 @@ public class GhostGuy : Player
             MoveGuy();
             aliveEnemyMove = true;
         }
+
+        if (collision.gameObject.tag == "GhostEnemy")
+        {
+            if (TutorialCheck())
+            {
+                MoveGhost();
+            }
+            else if (TutorialCheck() == false)
+            {
+                SceneManager.LoadScene("Level 1");
+            }
+        }
     }
 
     //If the ghost gets hit during any level, the game resets back to level 1
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.tag == "Hazard")
+        if (collision.gameObject.tag == "GhostSpike")
         {
             if (TutorialCheck())
             {

@@ -47,6 +47,9 @@ public class Enemy : Hazard
                 }
                 else
                 {
+                    Enemy.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+                    EnemyRadius.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+                    Enemy.transform.position = Spawnpoint.transform.position;//Keeps both the enemy and the radius to stay put in its spawn location
                     es = EnemyState.Sleeping;//Used for when the player is a ghost
                 }
             }

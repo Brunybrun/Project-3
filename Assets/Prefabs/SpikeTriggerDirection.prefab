@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 9139805291001729924}
   - component: {fileID: 6054510497387851534}
   - component: {fileID: 1028572368510345850}
-  - component: {fileID: 8178121595177641878}
   - component: {fileID: 4827440819116418556}
   m_Layer: 0
   m_Name: SpikeTriggerDirection
@@ -106,33 +105,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1457fe386b3fe64aa314514085da6f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpikeTrigger
---- !u!50 &8178121595177641878
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7133140754428145027}
-  m_BodyType: 2
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!61 &4827440819116418556
 BoxCollider2D:
   m_ObjectHideFlags: 0

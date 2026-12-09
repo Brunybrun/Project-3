@@ -15,6 +15,13 @@ TagManager:
   - SpikeLeftTrigger
   - SpikeRightTrigger
   - GhostPlayer
+  - GhostST
+  - GhostSUT
+  - GhostSDT
+  - GhostSLT
+  - GhostSRT
+  - GhostSpike
+  - GhostEnemy
   layers:
   - Default
   - TransparentFX
