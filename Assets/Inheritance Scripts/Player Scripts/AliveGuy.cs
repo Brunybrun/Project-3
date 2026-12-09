@@ -87,7 +87,7 @@ public class AliveGuy : Player
             {
                 SettingState(GuyState.Dead);
                 SwitchGhostSpawn();
-                MoveGhost();
+                moveGhostToPlace = true;
                 aliveEnemyMove = false;
             }
         }
@@ -109,7 +109,7 @@ public class AliveGuy : Player
             {
                 SettingState(GuyState.Dead);
                 SwitchGhostSpawn();
-                MoveGhost();
+                moveGhostToPlace = true;
                 aliveEnemyMove = false;
             }
         }

@@ -34,11 +34,24 @@ public class GhostGuy : Player
     {
         if (guyState == GuyState.Dead)
         {
-            PlayerMovement();
+            MoveGhost();
+            if (moveGhostToPlace == false)
+            {
+                PlayerMovement();
+            }
         }
         else if (ghostState == GhostState.Stunned)
         {
-            NoPlayerMovement(GRB);
+            MoveGhost();
+            if (moveGhostToPlace == false && guyState == GuyState.Dead)
+            {
+                PlayerMovement();
+            }
+            else
+            {
+                NoPlayerMovement(GRB);
+                MoveGuy();
+            }
         }
     }
 
@@ -83,8 +96,8 @@ public class GhostGuy : Player
             SettingState(GuyState.None, GhostState.Stunned);
             SettingState(GuyState.Moving);
             SwitchGhostSpawn();
-            MoveGhost();
-            MoveGuy();
+            TeleportGhost();
+            moveGuyToPlace = true;
             aliveEnemyMove = true;
         }
 
@@ -92,7 +105,8 @@ public class GhostGuy : Player
         {
             if (TutorialCheck())
             {
-                MoveGhost();
+                SettingState(GuyState.None, GhostState.Stunned);
+                moveGhostToPlace = true;
             }
             else if (TutorialCheck() == false)
             {
@@ -108,7 +122,8 @@ public class GhostGuy : Player
         {
             if (TutorialCheck())
             {
-                MoveGhost();
+                SettingState(GuyState.None, GhostState.Stunned);
+                moveGhostToPlace = true;
             }
             else if (TutorialCheck() == false)
             {

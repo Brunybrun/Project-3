@@ -15,6 +15,8 @@ public class Player : BaseScript
     private float Speed = 4f;
     public static bool startAtSpawn;
     private static bool tutorial;
+    public static bool moveGhostToPlace;
+    public static bool moveGuyToPlace;
 
     private GameObject aliveGuy;
     private GameObject ghostguy;
@@ -49,6 +51,7 @@ public class Player : BaseScript
     public virtual void OnStart()
     {
         aliveEnemyMove = true;
+        moveGhostToPlace = false;
         guyState = GuyState.Idle;
         ghostState = GhostState.Stunned;
         WalkUpInput = InputSystem.actions.FindAction("Walk Up");
@@ -105,6 +108,11 @@ public class Player : BaseScript
         rb.linearVelocity = Vector2.zero;
     }
 
+    private void NoInput()
+    {
+        return;
+    }
+
     //Sets states for both the alive guy and ghost guy
     public void SettingState(GuyState As = GuyState.None, GhostState Gs = GhostState.None)
     {
@@ -156,18 +164,57 @@ public class Player : BaseScript
     //Move Ghost to Spawn
     public void MoveGhost()
     {
+        if (moveGhostToPlace)
+        {
+            ghostguy.GetComponent<CircleCollider2D>().enabled = false;
+            ghostguy.transform.position = Vector3.MoveTowards(ghostguy.transform.position, currentGhostSpawn, 10 * Time.deltaTime);
+            if (ghostguy.transform.position == currentGhostSpawn)
+            {
+                moveGhostToPlace = false;
+                return;
+            }
+        }
+        else
+        {
+            ghostguy.GetComponent<CircleCollider2D>().enabled = true;
+        }
+    }
+
+    public void TeleportGhost()
+    {
         ghostguy.transform.position = currentGhostSpawn;
     }
 
+    //Move Guy to spawn
     public void MoveGuy()
     {
-        if (startAtSpawn)
+        if (moveGuyToPlace)
         {
-            aliveGuy.transform.position = guySpawnPointPosition;
+            aliveGuy.GetComponent<CircleCollider2D>().enabled = false;
+            if (startAtSpawn)
+            {
+                //aliveGuy.transform.position = guySpawnPointPosition;
+                aliveGuy.transform.position = Vector3.MoveTowards(aliveGuy.transform.position, guySpawnPointPosition, 10 * Time.deltaTime);
+                if (aliveGuy.transform.position == guySpawnPointPosition)
+                {
+                    moveGuyToPlace = false;
+                    return;
+                }
+            }
+            else if (startAtSpawn == false)
+            {
+                //aliveGuy.transform.position = checkpointPosition;
+                aliveGuy.transform.position = Vector3.MoveTowards(aliveGuy.transform.position, checkpointPosition, 10 * Time.deltaTime);
+                if (aliveGuy.transform.position == checkpointPosition)
+                {
+                    moveGuyToPlace = false;
+                    return;
+                }
+            }
         }
-        else if (startAtSpawn == false)
+        else
         {
-            aliveGuy.transform.position = checkpointPosition;
+            aliveGuy.GetComponent<CircleCollider2D>().enabled = true;
         }
     }
 
