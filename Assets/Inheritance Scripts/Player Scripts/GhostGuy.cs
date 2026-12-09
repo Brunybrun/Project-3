@@ -12,6 +12,11 @@ public class GhostGuy : Player
     private List<InputAction> Inputs = new List<InputAction>();
     private float gSpeed;
 
+    public void Awake()
+    {
+        ghostGuyTarget = this;
+    }
+
     public override void OnStart()
     {
         base.OnStart();
@@ -80,7 +85,7 @@ public class GhostGuy : Player
             SwitchGhostSpawn();
             MoveGhost();
             MoveGuy();
-            enemyMove = true;
+            aliveEnemyMove = true;
         }
     }
 

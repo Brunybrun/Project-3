@@ -14,39 +14,80 @@ public class Enemy : Hazard
     }
 
     //Enemy Movement
-    public virtual void ChasePlayer(AliveGuy Target, GameObject Enemy, GameObject EnemyRadius, GameObject Spawnpoint, float Speed, bool InRange)
+    public virtual void ChasePlayer(GameObject Enemy, GameObject EnemyRadius, GameObject Spawnpoint, float Speed, bool InRange, AliveGuy AliveTarget = null, GhostGuy GhostTarget = null)
     {
-        if (Target == null) return;//If there is no player, stops the function
+        if (AliveTarget == null && GhostTarget == null) return;//If there is no player, stops the function
         EnemyState es = EnemyState.Looking;
-        //Does a check to see if the player is within the radius of the enemy
-        if (InRange)
+        if (AliveTarget != null)
         {
-            //While the player isn't hit, chase the player. If the player is hit, stop chasing and move back to enemy spawnpoint
-            if (enemyMove)
+            //Does a check to see if the player is within the radius of the enemy
+            if (InRange)
             {
-                Vector3 offset = Target.transform.position - Enemy.transform.position;
-                Enemy.GetComponent<Rigidbody2D>().linearVelocity = offset.normalized * Speed;
-                es = EnemyState.Angry;//Becomes angry when chasing the player
+                //While the player isn't hit, chase the player. If the player is hit, stop chasing and move back to enemy spawnpoint
+                if (aliveEnemyMove)
+                {
+                    Vector3 offset = AliveTarget.transform.position - Enemy.transform.position;
+                    Enemy.GetComponent<Rigidbody2D>().linearVelocity = offset.normalized * Speed;
+                    es = EnemyState.Angry;//Becomes angry when chasing the player
+                }
+                else if (aliveEnemyMove == false)
+                {
+                    Enemy.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+                    EnemyRadius.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+                    Enemy.transform.position = Spawnpoint.transform.position;//Keeps both the enemy and the radius to stay put in its spawn location
+                    es = EnemyState.Sleeping;//Used for when the player is a ghost
+                }
             }
-            else if (enemyMove == false)
+            else if (InRange == false)
             {
                 Enemy.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
-                EnemyRadius.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
-                Enemy.transform.position = Spawnpoint.transform.position;//Keeps both the enemy and the radius to stay put in its spawn location
-                es = EnemyState.Sleeping;//Used for when the player is a ghost
+                if (aliveEnemyMove)
+                {
+                    es = EnemyState.Looking;//Uses the looking animation when player is not in range
+                }
+                else
+                {
+                    es = EnemyState.Sleeping;//Used for when the player is a ghost
+                }
             }
         }
-        else if (InRange == false)
+        else if (GhostTarget != null)
         {
-            Enemy.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
-            if (enemyMove)
+            //Does a check to see if the player is within the radius of the enemy
+            if (InRange)
             {
-                es = EnemyState.Looking;//Uses the looking animation when player is not in range
+                //While the player isn't hit, chase the player. If the player is hit, stop chasing and move back to enemy spawnpoint
+                if (aliveEnemyMove == false)
+                {
+                    Vector3 offset = GhostTarget.transform.position - Enemy.transform.position;
+                    Enemy.GetComponent<Rigidbody2D>().linearVelocity = offset.normalized * Speed;
+                    es = EnemyState.Angry;//Becomes angry when chasing the player
+                    Enemy.GetComponent<CircleCollider2D>().enabled = true;
+                    Enemy.GetComponent<SpriteRenderer>().enabled = true;
+                }
+                else if (aliveEnemyMove)
+                {
+                    Enemy.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+                    EnemyRadius.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+                    Enemy.transform.position = Spawnpoint.transform.position;//Keeps both the enemy and the radius to stay put in its spawn location
+                    es = EnemyState.Sleeping;//Used for when the player is a ghost
+                    Enemy.GetComponent<CircleCollider2D>().enabled = false;
+                    Enemy.GetComponent<SpriteRenderer>().enabled = false;
+                }
             }
-            else
+            else if (InRange == false)
             {
-                es = EnemyState.Sleeping;//Used for when the player is a ghost
+                Enemy.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+                if (aliveEnemyMove == false)
+                {
+                    es = EnemyState.Looking;//Uses the looking animation when player is not in range
+                }
+                else
+                {
+                    es = EnemyState.Sleeping;//Used for when the player is a ghost
+                }
             }
+
         }
         SetState(es);
         EnemyRadius.transform.position = Enemy.transform.position;//Ensures that the enemy radius is always moving with the enemy

@@ -30,6 +30,6 @@ public class AliveEnemy : Enemy
 
     void Update()
     {
-        ChasePlayer(target, enemy, enemyRadius, spawnpoint, speed, aer.range);
+        ChasePlayer(enemy, enemyRadius, spawnpoint, speed, aer.range, target);
     }
 }

@@ -88,7 +88,7 @@ public class AliveGuy : Player
                 SettingState(GuyState.Dead);
                 SwitchGhostSpawn();
                 MoveGhost();
-                enemyMove = false;
+                aliveEnemyMove = false;
             }
         }
         if (collision.gameObject.tag == "Flag")
@@ -110,7 +110,7 @@ public class AliveGuy : Player
                 SettingState(GuyState.Dead);
                 SwitchGhostSpawn();
                 MoveGhost();
-                enemyMove = false;
+                aliveEnemyMove = false;
             }
         }
     }

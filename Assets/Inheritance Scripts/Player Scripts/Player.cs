@@ -48,7 +48,7 @@ public class Player : BaseScript
 
     public virtual void OnStart()
     {
-        enemyMove = true;
+        aliveEnemyMove = true;
         guyState = GuyState.Idle;
         ghostState = GhostState.Stunned;
         WalkUpInput = InputSystem.actions.FindAction("Walk Up");
