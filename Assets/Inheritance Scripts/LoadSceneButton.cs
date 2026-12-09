@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class LoadSceneButton : MonoBehaviour
+public class LoadSceneButton : BaseScript
 {
     public void LoadSceneByName()
     {
