@@ -2,77 +2,35 @@ using UnityEngine;
 
 public class Spike : Hazard
 {
-    private Rigidbody2D SRB;
-    [SerializeField] int Speed;
-    [SerializeField] bool vertical;
-    [SerializeField] bool stationary;
-    [SerializeField] bool startLeft;
-    [SerializeField] bool startDown;
-    [SerializeField] bool path;
-    private string direction;
-    [SerializeField] string initalDirection;
-    private bool initalMovement;
-
-    public override void OnStart()
-    {
-        base.OnStart();
-        direction = "";
-        initalMovement = true;
-    }
-
-    void Update()
-    {
-        SRB = GetRB();
-        if (path == false)
-        {
-            if (stationary == false)
-            {
-                if (vertical)
-                {
-                    MoveVertically();
-                }
-                else
-                {
-                    MoveHorizontally();
-                }
-            }
-        }
-        else if (path)
-        {
-            MoveWithPath();
-            StartDirection(initalDirection, initalMovement);
-        }
-    }
-
-    private void MoveVertically()
+    public void MoveVertically(Rigidbody2D RB, int Speed, bool StartDown)
     {
         Vector2 vel = Vector2.zero;
-        if (startDown == false)
+        if (StartDown == false)
         {
             vel.y += Speed;
         }
-        else if (startDown)
+        else if (StartDown)
         {
             vel.y -= Speed;
         }
-        SRB.linearVelocity = vel;
+        RB.linearVelocity = vel;
     }
 
-    private void MoveHorizontally()
+    public void MoveHorizontally(Rigidbody2D RB, int Speed, bool StartLeft)
     {
         Vector2 vel = Vector2.zero;
-        if (startLeft == false)
+        if (StartLeft == false)
         {
             vel.x += Speed;
         }
-        else if (startLeft)
+        else if (StartLeft)
         {
             vel.x -= Speed;
         }
-        SRB.linearVelocity = vel;
+        RB.linearVelocity = vel;
     }
 
-    private void StartDirection(string d = "", bool go = true)
+    public void StartDirection(Rigidbody2D RB, int Speed, string d = "", bool go = true)
     {
         if (go == false || d == "") return;
         Vector2 vel = Vector2.zero;
@@ -96,59 +54,28 @@ public class Spike : Hazard
         {
             Debug.Log("Mistyped Direction");
         }
-        SRB.linearVelocity = vel;
+        RB.linearVelocity = vel;
     }
 
-    private void MoveWithPath()
+    public void MoveWithPath(Rigidbody2D RB, int Speed, string Direction)
     {
         Vector2 vel = Vector2.zero;
-        if ("Right" == direction)
+        if ("Right" == Direction)
         {
             vel.x += Speed;
         }
-        else if ("Left" == direction)
+        else if ("Left" == Direction)
         {
             vel.x -= Speed;
         }
-        else if ("Up" == direction)
+        else if ("Up" == Direction)
         {
             vel.y += Speed;
         }
-        else if ("Down" == direction)
+        else if ("Down" == Direction)
         {
             vel.y -= Speed;
         }
-        SRB.linearVelocity = vel;
-    }
-
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.gameObject.tag == "SpikeTrigger")
-        {
-            Speed = Speed * -1;
-        }
-        if (path)
-        {
-            if (collision.gameObject.tag == "SpikeLeftTrigger")
-            {
-                initalMovement = false;
-                direction = "Left";
-            }
-            if (collision.gameObject.tag == "SpikeRightTrigger")
-            {
-                initalMovement = false;
-                direction = "Right";
-            }
-            if (collision.gameObject.tag == "SpikeUpTrigger")
-            {
-                initalMovement = false;
-                direction = "Up";
-            }
-            if (collision.gameObject.tag == "SpikeDownTrigger")
-            {
-                initalMovement = false;
-                direction = "Down";
-            }
-        }
+        RB.linearVelocity = vel;
     }
 }

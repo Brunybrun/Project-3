@@ -228,6 +228,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2687643437446934259, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: path
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2687643437446934259, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: speed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2687643437446934259, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: initalDirection
+      value: Down
+      objectReference: {fileID: 0}
     - target: {fileID: 3657834698012512925, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
       propertyPath: m_Name
       value: Spike (1)
@@ -11862,11 +11874,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1210070290401964278, guid: e4a2d2232d04ac649a94e8e3c07e823c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3
+      value: 11.86
       objectReference: {fileID: 0}
     - target: {fileID: 1210070290401964278, guid: e4a2d2232d04ac649a94e8e3c07e823c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3
+      value: 5.86
       objectReference: {fileID: 0}
     - target: {fileID: 1210070290401964278, guid: e4a2d2232d04ac649a94e8e3c07e823c, type: 3}
       propertyPath: m_LocalPosition.z
