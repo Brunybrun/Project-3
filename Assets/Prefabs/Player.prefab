@@ -720,7 +720,7 @@ GameObject:
   - component: {fileID: 3748140300304994618}
   - component: {fileID: 5454586074377411198}
   - component: {fileID: 329783257810974985}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AliveGuy
   m_TagString: Player
   m_Icon: {fileID: 0}

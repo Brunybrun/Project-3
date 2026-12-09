@@ -39,6 +39,27 @@ public class AliveGuy : Player
         {
             NoPlayerMovement(PRB);
         }
+
+        if (Keyboard.current.digit1Key.isPressed)
+        {
+            SceneManager.LoadScene("Level 1");
+        }
+        if (Keyboard.current.digit2Key.isPressed)
+        {
+            SceneManager.LoadScene("Level 2");
+        }
+        if (Keyboard.current.digit3Key.isPressed)
+        {
+            SceneManager.LoadScene("Level 3");
+        }
+        if (Keyboard.current.digit4Key.isPressed)
+        {
+            SceneManager.LoadScene("Level 4");
+        }
+        if (Keyboard.current.digit5Key.isPressed)
+        {
+            SceneManager.LoadScene("Level 5");
+        }
     }
 
     //Player Movement

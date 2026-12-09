@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 51337354040342575}
   - component: {fileID: 4407403287782797336}
   - component: {fileID: 7292207249413802578}
-  m_Layer: 6
+  m_Layer: 8
   m_Name: AngryGhostGuy
   m_TagString: GhostEnemy
   m_Icon: {fileID: 0}
