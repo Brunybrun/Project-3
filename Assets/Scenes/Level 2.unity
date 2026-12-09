@@ -411,6 +411,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2687643437446934259, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: speed
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 3657834698012512925, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
       propertyPath: m_Name
       value: Spike (2)
@@ -949,6 +953,10 @@ PrefabInstance:
     - target: {fileID: 226701719319157486, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2687643437446934259, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: speed
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3657834698012512925, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
       propertyPath: m_Name
@@ -12713,6 +12721,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2687643437446934259, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: speed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2687643437446934259, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: vertical
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3657834698012512925, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
       propertyPath: m_Name
       value: Spike
@@ -12901,6 +12917,10 @@ PrefabInstance:
     - target: {fileID: 226701719319157486, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2687643437446934259, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: speed
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 3657834698012512925, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
       propertyPath: m_Name
@@ -13373,6 +13393,10 @@ PrefabInstance:
     - target: {fileID: 226701719319157486, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2687643437446934259, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
+      propertyPath: speed
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 3657834698012512925, guid: 7a1c871b749b3df43934d31888bbdab7, type: 3}
       propertyPath: m_Name
