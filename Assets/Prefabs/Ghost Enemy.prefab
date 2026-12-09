@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 51337354040342575}
   - component: {fileID: 4407403287782797336}
   - component: {fileID: 7292207249413802578}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: AngryGhostGuy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -228,9 +228,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GhostEnemy
   State: 2
   Anim: {fileID: 0}
-  radiusScale: 0
   ger: {fileID: 0}
   target: {fileID: 0}
+  radiusScale: 0
 --- !u!1 &5634395793107589868
 GameObject:
   m_ObjectHideFlags: 0
@@ -493,7 +493,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GhostEnemyRadius
   State: 2
   Anim: {fileID: 0}
-  radiusScale: 0
   ger: {fileID: 0}
   target: {fileID: 0}
+  radiusScale: 0
   range: 0

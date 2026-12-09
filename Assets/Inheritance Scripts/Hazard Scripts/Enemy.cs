@@ -53,6 +53,16 @@ public class Enemy : Hazard
         }
         else if (GhostTarget != null)
         {
+            if (aliveEnemyMove)
+            {
+                Enemy.GetComponent<CircleCollider2D>().enabled = false;
+                Enemy.GetComponent<SpriteRenderer>().enabled = false;
+            }
+            else if (aliveEnemyMove == false)
+            {
+                Enemy.GetComponent<CircleCollider2D>().enabled = true;
+                Enemy.GetComponent<SpriteRenderer>().enabled = true;
+            }
             //Does a check to see if the player is within the radius of the enemy
             if (InRange)
             {
@@ -62,8 +72,6 @@ public class Enemy : Hazard
                     Vector3 offset = GhostTarget.transform.position - Enemy.transform.position;
                     Enemy.GetComponent<Rigidbody2D>().linearVelocity = offset.normalized * Speed;
                     es = EnemyState.Angry;//Becomes angry when chasing the player
-                    Enemy.GetComponent<CircleCollider2D>().enabled = true;
-                    Enemy.GetComponent<SpriteRenderer>().enabled = true;
                 }
                 else if (aliveEnemyMove)
                 {
@@ -71,8 +79,6 @@ public class Enemy : Hazard
                     EnemyRadius.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
                     Enemy.transform.position = Spawnpoint.transform.position;//Keeps both the enemy and the radius to stay put in its spawn location
                     es = EnemyState.Sleeping;//Used for when the player is a ghost
-                    Enemy.GetComponent<CircleCollider2D>().enabled = false;
-                    Enemy.GetComponent<SpriteRenderer>().enabled = false;
                 }
             }
             else if (InRange == false)
