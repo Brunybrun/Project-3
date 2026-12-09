@@ -39,7 +39,6 @@ public class Spike : Hazard
         }
         else if (path)
         {
-            Debug.Log(initalMovement);
             MoveWithPath();
             StartDirection(initalDirection, initalMovement);
         }
@@ -73,23 +72,23 @@ public class Spike : Hazard
         SRB.linearVelocity = vel;
     }
 
-    private void StartDirection(string d, bool go)
+    private void StartDirection(string d = "", bool go = true)
     {
-        if (go == false) return;
+        if (go == false || d == "") return;
         Vector2 vel = Vector2.zero;
-        if ("Right" == d)
+        if ("Right" == d || "right" == d)
         {
             vel.x += Speed;
         }
-        else if ("Left" == d)
+        else if ("Left" == d || "left" == d)
         {
             vel.x -= Speed;
         }
-        else if ("Up" == d)
+        else if ("Up" == d || "up" == d)
         {
             vel.y += Speed;
         }
-        else if ("Down" == d)
+        else if ("Down" == d || "down" == d)
         {
             vel.y -= Speed;
         }
