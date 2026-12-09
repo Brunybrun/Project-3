@@ -1,6 +1,5 @@
 using System.IO;
 using UnityEngine;
-using static UnityEditor.Searcher.SearcherWindow.Alignment;
 
 public class AliveSpike : Spike
 {
